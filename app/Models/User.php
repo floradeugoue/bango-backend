@@ -133,6 +133,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_seen_at',
         'allow_downloads',
         'is_system',
+        'is_house_account',
+        'studio_theme',
     ];
 
     protected $hidden = [
@@ -155,6 +157,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'is_verified' => 'boolean',
             'is_certified' => 'boolean',
             'is_system' => 'boolean',
+            'is_house_account' => 'boolean',
             'uses_agenda' => 'boolean',
             'payout_method' => 'array',
             'certified_at' => 'datetime',
@@ -1475,6 +1478,71 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isSystem(): bool
     {
         return (bool) $this->is_system;
+    }
+
+    /**
+     * Vérifie si le compte est un compte maison du Studio BANGO.
+     */
+    public function isHouseAccount(): bool
+    {
+        return (bool) $this->is_house_account;
+    }
+
+    /**
+     * Vérifie si le compte porte le badge officiel BANGO (distinct de la vérification).
+     */
+    public function isOfficial(): bool
+    {
+        return ($this->badge ?? 'none') === 'official';
+    }
+
+    /**
+     * Scope excluant les comptes maison et les comptes système de toutes les statistiques.
+     */
+    public function scopeRealUsers(Builder $query): Builder
+    {
+        return $query->where('is_house_account', false)
+            ->where('is_system', false);
+    }
+
+    /**
+     * Récupère ou crée le compte officiel BANGO avec le badge « official » (distinct de la vérification).
+     */
+    public static function getOfficialAccount(): self
+    {
+        $account = static::firstOrCreate(
+            ['email' => 'official@bangoapp.com'],
+            [
+                'name' => 'BANGO',
+                'display_name' => 'BANGO',
+                'handle' => 'bango',
+                'password' => Hash::make(Str::random(64)),
+                'is_system' => true,
+                'is_house_account' => false,
+                'is_verified' => false,
+                'is_certified' => false,
+                'certified_at' => null,
+                'badge' => 'official',
+                'account_type' => AccountType::Personal,
+                'avatar_url' => 'https://api.bangoapp.com/images/bango-official.png',
+                'bio' => 'Compte officiel BANGO — Square, Réels et Messages.',
+                'birth_date' => '2000-01-01',
+                'terms_accepted_at' => now(),
+                'onboarding_completed_at' => now(),
+                'onboarding_progress' => ['terms' => true, 'profile' => true],
+            ]
+        );
+
+        if ($account->badge !== 'official' || $account->is_verified) {
+            $account->update([
+                'badge' => 'official',
+                'is_system' => true,
+                'is_verified' => false,
+                'is_certified' => false,
+            ]);
+        }
+
+        return $account;
     }
 
     /**

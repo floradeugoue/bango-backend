@@ -52,18 +52,18 @@ class AdminStrategicStatsService
         $activeSubscriptions = Subscription::where('state', 'active')->count();
 
         $badgesBreakdown = [
-            'landlord' => User::where('badge', 'landlord')->count(),
-            'agent' => User::where('badge', 'agent')->count(),
-            'page' => User::where('badge', 'page')->count(),
-            'certified_profiles' => User::where('is_certified', true)->count(),
+            'landlord' => User::realUsers()->where('badge', 'landlord')->count(),
+            'agent' => User::realUsers()->where('badge', 'agent')->count(),
+            'page' => User::realUsers()->where('badge', 'page')->count(),
+            'certified_profiles' => User::realUsers()->where('is_certified', true)->count(),
         ];
 
         // 3. Portefeuille de Crédits BANGO
         $totalCreditsInCirculation = (float) CreditWallet::sum('balance');
 
-        // 4. Utilisateurs
-        $newUsersInPeriod = User::whereBetween('created_at', [$from, $to])->count();
-        $totalUsers = User::count();
+        // 4. Utilisateurs (hors comptes maison et comptes système)
+        $newUsersInPeriod = User::realUsers()->whereBetween('created_at', [$from, $to])->count();
+        $totalUsers = User::realUsers()->count();
 
         return [
             'period' => [
@@ -102,13 +102,13 @@ class AdminStrategicStatsService
         $from = $from ?? Carbon::now()->subDays(30);
         $to = $to ?? Carbon::now();
 
-        $signups = User::whereBetween('created_at', [$from, $to])->count();
+        $signups = User::realUsers()->whereBetween('created_at', [$from, $to])->count();
 
-        $phoneVerified = User::whereBetween('created_at', [$from, $to])
+        $phoneVerified = User::realUsers()->whereBetween('created_at', [$from, $to])
             ->whereNotNull('phone_verified_at')
             ->count();
 
-        $kycVerified = User::whereBetween('created_at', [$from, $to])
+        $kycVerified = User::realUsers()->whereBetween('created_at', [$from, $to])
             ->where('is_verified', true)
             ->count();
 
@@ -290,7 +290,7 @@ class AdminStrategicStatsService
             $cohortStart = (clone $startDate)->addMonths($i);
             $cohortEnd = (clone $cohortStart)->endOfMonth();
 
-            $cohortUsers = User::whereBetween('created_at', [$cohortStart, $cohortEnd])->get();
+            $cohortUsers = User::realUsers()->whereBetween('created_at', [$cohortStart, $cohortEnd])->get();
             $cohortSize = $cohortUsers->count();
 
             if ($cohortSize === 0) {

@@ -33,8 +33,13 @@ class NeighbourhoodController extends Controller
             $query->where('city_id', $cityId);
         }
 
-        // Par défaut pour l'application publique : seulement les quartiers vérifiés
-        if ($request->has('status')) {
+        $user = $request->user();
+        $isAdminContext = ($request->is('admin/*') || $request->is('api/admin/*') || $request->attributes->has('admin_session'))
+            && $user
+            && ((method_exists($user, 'isInternalOperator') && $user->isInternalOperator()) || (method_exists($user, 'isAdmin') && $user->isAdmin()));
+
+        // Ne lire le paramètre status que côté admin ; côté public, ne servir que les quartiers vérifiés
+        if ($isAdminContext && $request->has('status')) {
             $query->where('status', $request->query('status'));
         } else {
             $query->where(function ($q) {
@@ -42,7 +47,9 @@ class NeighbourhoodController extends Controller
             });
         }
 
-        if ($request->has('is_active')) {
+        if ($isAdminContext && $request->has('is_active')) {
+            $query->where('is_active', filter_var($request->is_active, FILTER_VALIDATE_BOOLEAN));
+        } elseif ($request->has('is_active')) {
             $query->where('is_active', filter_var($request->is_active, FILTER_VALIDATE_BOOLEAN));
         }
 
@@ -113,9 +120,20 @@ class NeighbourhoodController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Request $request, string $id)
     {
-        return response()->json(Neighbourhood::with('city')->findOrFail($id));
+        $neighbourhood = Neighbourhood::with('city')->findOrFail($id);
+
+        $user = $request->user();
+        $isAdmin = $user && ((method_exists($user, 'isInternalOperator') && $user->isInternalOperator()) || (method_exists($user, 'isAdmin') && $user->isAdmin()));
+
+        if (! $isAdmin && $neighbourhood->status !== null && $neighbourhood->status !== 'verified') {
+            if (! $user || (int) $neighbourhood->submitted_by_user_id !== (int) $user->id) {
+                abort(404);
+            }
+        }
+
+        return response()->json($neighbourhood);
     }
 
     /**
@@ -162,6 +180,7 @@ class NeighbourhoodController extends Controller
         }
 
         $items = $query->latest()->paginate((int) $request->query('per_page', 25));
+        $items->getCollection()->makeVisible(['submitted_by_user_id']);
 
         return response()->json($items);
     }

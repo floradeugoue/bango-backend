@@ -199,15 +199,12 @@ class EmailVerificationController extends Controller
         }
 
         RateLimiter::hit($throttleKey, 60);
-        $userToNotify = $user;
 
-        dispatch(function () use ($userToNotify) {
-            try {
-                $userToNotify->sendWelcomeEmailVerificationNotification();
-            } catch (\Throwable $e) {
-                Log::warning('Échec renvoi e-mail de confirmation : '.$e->getMessage());
-            }
-        })->afterResponse();
+        try {
+            $user->sendWelcomeEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            Log::warning('Échec mise en file du renvoi e-mail de confirmation : '.$e->getMessage());
+        }
 
         $sentMsg = $locale === 'en'
             ? 'A new confirmation email has been sent.'

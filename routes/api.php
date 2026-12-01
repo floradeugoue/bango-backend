@@ -256,10 +256,10 @@ Route::prefix('geo')->name('geo.')->group(function () {
     Route::apiResource('countries', CountryController::class)->only(['index', 'show']);
     // Lister et afficher une devise
     Route::apiResource('currencies', CurrencyController::class)->only(['index', 'show']);
-    // Villes (CRUD / lecture publique)
-    Route::apiResource('cities', CityController::class);
-    // Quartiers (CRUD / soumission / lecture publique)
-    Route::apiResource('neighbourhoods', NeighbourhoodController::class);
+    // Lister et afficher une ville (lecture publique uniquement)
+    Route::apiResource('cities', CityController::class)->only(['index', 'show']);
+    // Lister et afficher un quartier (lecture publique uniquement)
+    Route::apiResource('neighbourhoods', NeighbourhoodController::class)->only(['index', 'show']);
     // Lister et afficher un opérateur téléphonique/internet
     Route::apiResource('operators', OperatorController::class)->only(['index', 'show']);
     // Lister les genres acceptés (AU-07)
@@ -268,7 +268,6 @@ Route::prefix('geo')->name('geo.')->group(function () {
 
 // Alias direct pour GET /api/neighbourhoods, /api/cities, /api/countries, /api/operators et /api/genders
 Route::get('/neighbourhoods', [NeighbourhoodController::class, 'index'])->name('api.neighbourhoods.index');
-Route::post('/neighbourhoods', [NeighbourhoodController::class, 'store'])->name('api.neighbourhoods.store');
 Route::get('/neighbourhoods/{neighbourhood}', [NeighbourhoodController::class, 'show'])->name('api.neighbourhoods.show');
 Route::get('/cities', [CityController::class, 'index'])->name('api.cities.index');
 Route::get('/cities/{city}', [CityController::class, 'show'])->name('api.cities.show');
@@ -477,6 +476,14 @@ Route::middleware('auth:api')->group(function () {
 
     // Conversation synchronisée avec le compte système officiel Assistant Bango
     Route::get('/assistant/thread', [AssistantController::class, 'thread'])->name('api.assistant.thread');
+
+    // Proposition d'un quartier (« Autre quartier ») par un utilisateur authentifié (limité à 10/h par compte)
+    Route::post('/geo/neighbourhoods', [NeighbourhoodController::class, 'store'])
+        ->middleware('throttle:neighbourhood-submission')
+        ->name('api.geo.neighbourhoods.submit');
+    Route::post('/neighbourhoods', [NeighbourhoodController::class, 'store'])
+        ->middleware('throttle:neighbourhood-submission')
+        ->name('api.neighbourhoods.store');
 
     // --------------------------------------------------------------------------
     // PROFILE

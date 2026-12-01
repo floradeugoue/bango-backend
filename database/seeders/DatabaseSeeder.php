@@ -26,8 +26,11 @@ class DatabaseSeeder extends Seeder
             HelpArticleSeeder::class,
             LegalDocumentSeeder::class,
             ModerationRuleSeeder::class,
-            ReviewerAccountSeeder::class,
         ]);
+
+        if (is_string(config('services.reviewer.password')) && trim(config('services.reviewer.password')) !== '') {
+            $this->call(ReviewerAccountSeeder::class);
+        }
 
         if (app()->environment('local', 'testing')) {
             $adminRole = Role::where('slug', 'admin')->first();

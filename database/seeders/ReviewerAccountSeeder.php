@@ -33,14 +33,20 @@ class ReviewerAccountSeeder extends Seeder
      */
     public function run(): void
     {
+        $reviewerPassword = config('services.reviewer.password');
+        if (! is_string($reviewerPassword) || trim($reviewerPassword) === '') {
+            throw new \RuntimeException('La variable d\'environnement REVIEWER_PASSWORD doit être définie (sans valeur par défaut) pour initialiser le compte vérificateur.');
+        }
+
         $cameroun = Country::where('code', 'CM')->first();
         $douala = City::where('slug', 'douala')->first();
         $bonapriso = Neighbourhood::where('name', 'Bonapriso')->first()
             ?? Neighbourhood::where('city_id', $douala?->id)->first();
         $userRole = Role::where('slug', 'user')->first() ?? Role::first();
 
-        // 1. COMPTE SYSTÈME OFFICIEL : ASSISTANT BANGO
+        // 1. COMPTES SYSTÈME OFFICIELS : ASSISTANT BANGO & BANGO OFFICIEL
         $assistant = User::getAssistant();
+        User::getOfficialAccount();
 
         // 2. COMPTE DE DÉMONSTRATION REVIEWER (APPLE / GOOGLE)
         $reviewer = User::updateOrCreate(
@@ -49,10 +55,10 @@ class ReviewerAccountSeeder extends Seeder
                 'name' => 'Kouamé N\'Dri',
                 'display_name' => 'Kouamé N\'Dri',
                 'handle' => 'kouame_bango',
-                'password' => Hash::make('BangoReview2026!'),
+                'password' => Hash::make($reviewerPassword),
                 'email_verified_at' => Carbon::now(),
-                'phone' => '+237690000001',
-                'phone_verified_at' => Carbon::now(),
+                'phone' => null,
+                'phone_verified_at' => null,
                 'birth_date' => '1995-06-15',
                 'terms_accepted_at' => Carbon::parse('2026-01-01 10:00:00'),
                 'onboarding_completed_at' => Carbon::parse('2026-01-01 10:00:30'),
@@ -70,25 +76,25 @@ class ReviewerAccountSeeder extends Seeder
                 'neighbourhood' => $bonapriso?->name ?? 'Bonapriso',
                 'role_id' => $userRole?->id,
                 'account_type' => AccountType::Personal,
-                'is_verified' => true,
+                'is_verified' => false,
                 'badge' => 'none',
                 'bio' => 'Passionné d\'innovations, de culture urbaine et de gastronomie africaine. Bienvenue sur mon profil BANGO ! 🇨🇲🇨🇮',
-                'avatar_url' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+                'avatar_url' => 'https://api.dicebear.com/9.x/adventurer/png?seed=kouame_bango&size=400&backgroundColor=b6e3f4',
                 'allow_downloads' => true,
             ]
         );
 
-        // 3. COMPTE INTERLOCUTEUR DU REVIEWER : AWA DIOP
+        // 3. COMPTE INTERLOCUTEUR DU REVIEWER : AWA DIOP (mot de passe inutilisable)
         $awa = User::updateOrCreate(
             ['email' => 'awa.diop@bangoapp.com'],
             [
                 'name' => 'Awa Diop',
                 'display_name' => 'Awa Diop',
                 'handle' => 'awa_diop',
-                'password' => Hash::make('Bango2026!'),
+                'password' => Hash::make(Str::random(64)),
                 'email_verified_at' => Carbon::now(),
-                'phone' => '+237690000002',
-                'phone_verified_at' => Carbon::now(),
+                'phone' => null,
+                'phone_verified_at' => null,
                 'birth_date' => '1997-04-12',
                 'terms_accepted_at' => Carbon::parse('2026-01-01 10:00:00'),
                 'onboarding_completed_at' => Carbon::parse('2026-01-01 10:00:30'),
@@ -98,9 +104,11 @@ class ReviewerAccountSeeder extends Seeder
                 'neighbourhood_id' => $bonapriso?->id,
                 'role_id' => $userRole?->id,
                 'account_type' => AccountType::Personal,
-                'is_verified' => true,
-                'bio' => 'Créatrice de mode & styliste urbaine à Douala. Passionnée par le wax moderne et l\'art africain ✨',
-                'avatar_url' => 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80',
+                'is_house_account' => true,
+                'studio_theme' => 'mode',
+                'is_verified' => false,
+                'bio' => 'Créatrice de mode & styliste urbaine à Douala. Passionnée par le wax moderne et l\'art africain ✨ · Studio BANGO',
+                'avatar_url' => 'https://api.dicebear.com/9.x/adventurer/png?seed=awa_diop&size=400&backgroundColor=ffd5dc',
             ]
         );
 

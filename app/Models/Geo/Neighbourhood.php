@@ -13,7 +13,25 @@ class Neighbourhood extends Model
     /** @use HasFactory<NeighbourhoodFactory> */
     use HasFactory;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'city_id',
+        'name',
+        'slug',
+        'lat',
+        'lng',
+        'is_active',
+        'is_ignored',
+        'status',
+        'source',
+        'submitted_by_user_id',
+        'osm_id',
+        'listings_count',
+        'users_count',
+    ];
+
+    protected $hidden = [
+        'submitted_by_user_id',
+    ];
 
     protected function casts(): array
     {

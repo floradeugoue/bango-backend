@@ -270,16 +270,11 @@ Schedule::command('geo:import-geonames')
     ->onOneServer();
 
 // --------------------------------------------------------------------------
-// PLANIFICATEUR D'ANIMATION ET D'INJECTION DU SQUARE (Communauté Cameroun)
+// PLANIFICATEUR DU STUDIO BANGO (Publications des comptes maison)
 // --------------------------------------------------------------------------
-// 18. Animation continue du Square (likes et commentaires) toutes les 15 minutes
-Schedule::command('square:simulate-engagement')
-    ->everyFifteenMinutes()
-    ->withoutOverlapping()
-    ->onOneServer();
-
-// 19. Publication automatique de 3 nouveaux posts du réservoir toutes les 6 heures
-Schedule::command('square:inject --count=3')
-    ->everySixHours()
-    ->withoutOverlapping()
+// 18. Publication minute par minute (fuseau Africa/Douala) des contenus Studio arrivés à échéance
+Schedule::command('studio:publish')
+    ->everyMinute()
+    ->timezone('Africa/Douala')
+    ->withoutOverlapping(10)
     ->onOneServer();

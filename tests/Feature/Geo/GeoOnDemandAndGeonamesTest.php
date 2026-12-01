@@ -178,6 +178,13 @@ test('geo: un quartier soumis par un utilisateur est mis en attente et non visib
         'is_active' => true,
     ]);
 
+    // Sans jeton, POST /api/geo/neighbourhoods doit répondre 401
+    $unauthSubmit = $this->postJson('/api/geo/neighbourhoods', [
+        'city_id' => $city->id,
+        'name' => 'Quartier Anonyme',
+    ]);
+    $unauthSubmit->assertStatus(401);
+
     Passport::actingAs($this->user);
 
     // L'utilisateur soumet « Autre quartier »
@@ -196,12 +203,19 @@ test('geo: un quartier soumis par un utilisateur est mis en attente et non visib
     expect($pendingNeighbourhood->isPending())->toBeTrue();
     expect($pendingNeighbourhood->submitted_by_user_id)->toBe($this->user->id);
 
-    // La liste publique ne doit PAS contenir le quartier en attente
+    // La liste publique ne doit PAS contenir le quartier en attente, même si ?status=pending est forcé
     $publicRes = $this->getJson("/api/geo/neighbourhoods?city_id={$city->id}");
     $publicRes->assertOk();
     $publicNames = array_column($publicRes->json(), 'name');
     expect($publicNames)->toContain('Grand Batanga');
     expect($publicNames)->not->toContain('Nouveau Quartier Plage');
+
+    $publicForcedPending = $this->getJson("/api/geo/neighbourhoods?city_id={$city->id}&status=pending");
+    $publicForcedPending->assertOk();
+    expect(array_column($publicForcedPending->json(), 'name'))->not->toContain('Nouveau Quartier Plage');
+    foreach ($publicForcedPending->json() as $row) {
+        expect($row)->not->toHaveKey('submitted_by_user_id');
+    }
 
     // Back-office admin : liste des quartiers en attente
     Passport::actingAs($this->admin);

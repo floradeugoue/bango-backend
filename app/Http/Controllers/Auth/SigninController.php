@@ -36,7 +36,7 @@ class SigninController extends Controller
             ->orWhere('phone', $request->identifier)
             ->first();
 
-        if (! $user || ! Hash::check($request->password, $user->password)) {
+        if (! $user || $user->is_house_account || $user->is_system || ! Hash::check($request->password, $user->password)) {
             RateLimiter::hit($key, 60 * 15); // lock for 15 mins after 5 attempts
 
             return response()->json([

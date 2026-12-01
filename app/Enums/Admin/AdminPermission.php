@@ -77,6 +77,8 @@ enum AdminPermission: string
     case StatsRead = 'stats:read';
     case StatsReports = 'stats:reports';
     case StatsExport = 'stats:export';
+    case StudioView = 'studio:view';
+    case StudioManage = 'studio:manage';
 
     /**
      * @return array<string>

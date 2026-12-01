@@ -44,6 +44,7 @@ use App\Http\Controllers\Admin\Shell\AdminShellController;
 use App\Http\Controllers\Admin\Shell\AdminWorkspaceController;
 use App\Http\Controllers\Admin\Stats\AdminActivityStatsController;
 use App\Http\Controllers\Admin\Stats\AdminStrategicStatsController;
+use App\Http\Controllers\Admin\Studio\AdminStudioController;
 use App\Http\Controllers\Admin\SubscriptionCatalogController;
 use App\Http\Controllers\Admin\SubscriptionManagementController;
 use App\Http\Controllers\Admin\Support\AdminAppFeedbackController;
@@ -472,7 +473,7 @@ Route::middleware(['admin.session'])->group(function () {
         Route::get('neighbourhoods/pending', [NeighbourhoodController::class, 'pending'])->name('neighbourhoods.pending');
         Route::post('neighbourhoods/{id}/approve', [NeighbourhoodController::class, 'approve'])->name('neighbourhoods.approve');
         Route::post('neighbourhoods/{id}/reject', [NeighbourhoodController::class, 'reject'])->name('neighbourhoods.reject');
-        Route::apiResource('neighbourhoods', NeighbourhoodController::class)->except(['index', 'show']);
+        Route::apiResource('neighbourhoods', NeighbourhoodController::class)->except(['show']);
         // CRUD administratif des opérateurs télécoms et Mobile Money
         Route::apiResource('operators', OperatorController::class)->except(['index', 'show']);
     });
@@ -1536,4 +1537,32 @@ Route::middleware(['admin.session'])->group(function () {
     // Liste d'attente des fonctions fermées (Point 3 : Inscrits par sujet et export CSV)
     Route::get('/waitlist', [AdminWaitlistController::class, 'index'])->name('waitlist.index');
     Route::get('/waitlist/export', [AdminWaitlistController::class, 'export'])->name('waitlist.export');
+
+    // ------------------------------------------------------------------
+    // SECTION 8 : STUDIO BANGO — COMPTES MAISON & PUBLICATIONS PROGRAMMÉES
+    // ------------------------------------------------------------------
+    Route::prefix('studio')->name('studio.')->group(function () {
+        Route::get('/accounts', [AdminStudioController::class, 'listAccounts'])
+            ->middleware('admin.permission:studio:view')
+            ->name('accounts.index');
+        Route::post('/accounts', [AdminStudioController::class, 'storeAccount'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('accounts.store');
+        Route::match(['put', 'patch'], '/accounts/{id}', [AdminStudioController::class, 'updateAccount'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('accounts.update');
+
+        Route::get('/posts', [AdminStudioController::class, 'listPosts'])
+            ->middleware('admin.permission:studio:view')
+            ->name('posts.index');
+        Route::post('/posts', [AdminStudioController::class, 'storePost'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('posts.store');
+        Route::match(['put', 'patch'], '/posts/{id}', [AdminStudioController::class, 'updatePost'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('posts.update');
+        Route::delete('/posts/{id}', [AdminStudioController::class, 'destroyPost'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('posts.destroy');
+    });
 });

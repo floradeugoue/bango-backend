@@ -39,20 +39,22 @@ class AdminActivityStatsService
         $weekStartDate = $endDate->copy()->subDays(6)->toDateString();
         $monthStartDate = $endDate->copy()->subDays(29)->toDateString();
 
-        $baseQuery = DB::table('user_daily_activity');
+        $baseQuery = DB::table('user_daily_activity')
+            ->join('users', 'users.id', '=', 'user_daily_activity.user_id')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false);
 
         if ($country) {
             $code = strtoupper(trim($country));
-            $baseQuery->join('users', 'users.id', '=', 'user_daily_activity.user_id')
-                ->where(function ($q) use ($code) {
-                    $q->where('users.country_code', $code)
-                        ->orWhereExists(function ($sub) use ($code) {
-                            $sub->select(DB::raw(1))
-                                ->from('countries')
-                                ->whereColumn('countries.id', 'users.country_id')
-                                ->where('countries.code', $code);
-                        });
-                });
+            $baseQuery->where(function ($q) use ($code) {
+                $q->where('users.country_code', $code)
+                    ->orWhereExists(function ($sub) use ($code) {
+                        $sub->select(DB::raw(1))
+                            ->from('countries')
+                            ->whereColumn('countries.id', 'users.country_id')
+                            ->where('countries.code', $code);
+                    });
+            });
         }
 
         $dayCount = (clone $baseQuery)
@@ -100,21 +102,23 @@ class AdminActivityStatsService
         $fromStart = $from->copy()->startOfDay();
         $toEnd = $to->copy()->endOfDay();
 
-        // 1. Utilisateurs actifs
+        // 1. Utilisateurs actifs (hors comptes maison et système)
         $activityQuery = DB::table('user_daily_activity')
+            ->join('users', 'users.id', '=', 'user_daily_activity.user_id')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereDate('user_daily_activity.date', '>=', $from->toDateString())
             ->whereDate('user_daily_activity.date', '<=', $to->toDateString());
         if ($code) {
-            $activityQuery->join('users', 'users.id', '=', 'user_daily_activity.user_id')
-                ->where(function ($q) use ($code) {
-                    $q->where('users.country_code', $code)
-                        ->orWhereExists(function ($sub) use ($code) {
-                            $sub->select(DB::raw(1))
-                                ->from('countries')
-                                ->whereColumn('countries.id', 'users.country_id')
-                                ->where('countries.code', $code);
-                        });
-                });
+            $activityQuery->where(function ($q) use ($code) {
+                $q->where('users.country_code', $code)
+                    ->orWhereExists(function ($sub) use ($code) {
+                        $sub->select(DB::raw(1))
+                            ->from('countries')
+                            ->whereColumn('countries.id', 'users.country_id')
+                            ->where('countries.code', $code);
+                    });
+            });
         }
         $activeByDate = $activityQuery
             ->select(DB::raw('DATE(user_daily_activity.date) as date_val'), DB::raw('count(distinct user_daily_activity.user_id) as total'))
@@ -122,8 +126,10 @@ class AdminActivityStatsService
             ->pluck('total', 'date_val')
             ->toArray();
 
-        // 2. Inscriptions
+        // 2. Inscriptions (hors comptes maison et système)
         $signupsQuery = DB::table('users')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereBetween('users.created_at', [$fromStart, $toEnd]);
         if ($code) {
             $signupsQuery->where(function ($q) use ($code) {
@@ -142,20 +148,22 @@ class AdminActivityStatsService
             ->pluck('total', 'date_val')
             ->toArray();
 
-        // 3. Posts
+        // 3. Posts (hors comptes maison et système)
         $postsQuery = DB::table('posts')
+            ->join('users', 'users.id', '=', 'posts.user_id')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereBetween('posts.created_at', [$fromStart, $toEnd]);
         if ($code) {
-            $postsQuery->join('users', 'users.id', '=', 'posts.user_id')
-                ->where(function ($q) use ($code) {
-                    $q->where('users.country_code', $code)
-                        ->orWhereExists(function ($sub) use ($code) {
-                            $sub->select(DB::raw(1))
-                                ->from('countries')
-                                ->whereColumn('countries.id', 'users.country_id')
-                                ->where('countries.code', $code);
-                        });
-                });
+            $postsQuery->where(function ($q) use ($code) {
+                $q->where('users.country_code', $code)
+                    ->orWhereExists(function ($sub) use ($code) {
+                        $sub->select(DB::raw(1))
+                            ->from('countries')
+                            ->whereColumn('countries.id', 'users.country_id')
+                            ->where('countries.code', $code);
+                    });
+            });
         }
         $postsByDate = $postsQuery
             ->select(DB::raw('DATE(posts.created_at) as date_val'), DB::raw('count(*) as total'))
@@ -163,20 +171,22 @@ class AdminActivityStatsService
             ->pluck('total', 'date_val')
             ->toArray();
 
-        // 4. Stories
+        // 4. Stories (hors comptes maison et système)
         $storiesQuery = DB::table('stories')
+            ->join('users', 'users.id', '=', 'stories.user_id')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereBetween('stories.created_at', [$fromStart, $toEnd]);
         if ($code) {
-            $storiesQuery->join('users', 'users.id', '=', 'stories.user_id')
-                ->where(function ($q) use ($code) {
-                    $q->where('users.country_code', $code)
-                        ->orWhereExists(function ($sub) use ($code) {
-                            $sub->select(DB::raw(1))
-                                ->from('countries')
-                                ->whereColumn('countries.id', 'users.country_id')
-                                ->where('countries.code', $code);
-                        });
-                });
+            $storiesQuery->where(function ($q) use ($code) {
+                $q->where('users.country_code', $code)
+                    ->orWhereExists(function ($sub) use ($code) {
+                        $sub->select(DB::raw(1))
+                            ->from('countries')
+                            ->whereColumn('countries.id', 'users.country_id')
+                            ->where('countries.code', $code);
+                    });
+            });
         }
         $storiesByDate = $storiesQuery
             ->select(DB::raw('DATE(stories.created_at) as date_val'), DB::raw('count(*) as total'))
@@ -184,20 +194,22 @@ class AdminActivityStatsService
             ->pluck('total', 'date_val')
             ->toArray();
 
-        // 5. Reels
+        // 5. Reels (hors comptes maison et système)
         $reelsQuery = DB::table('reels')
+            ->join('users', 'users.id', '=', 'reels.user_id')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereBetween('reels.created_at', [$fromStart, $toEnd]);
         if ($code) {
-            $reelsQuery->join('users', 'users.id', '=', 'reels.user_id')
-                ->where(function ($q) use ($code) {
-                    $q->where('users.country_code', $code)
-                        ->orWhereExists(function ($sub) use ($code) {
-                            $sub->select(DB::raw(1))
-                                ->from('countries')
-                                ->whereColumn('countries.id', 'users.country_id')
-                                ->where('countries.code', $code);
-                        });
-                });
+            $reelsQuery->where(function ($q) use ($code) {
+                $q->where('users.country_code', $code)
+                    ->orWhereExists(function ($sub) use ($code) {
+                        $sub->select(DB::raw(1))
+                            ->from('countries')
+                            ->whereColumn('countries.id', 'users.country_id')
+                            ->where('countries.code', $code);
+                    });
+            });
         }
         $reelsByDate = $reelsQuery
             ->select(DB::raw('DATE(reels.created_at) as date_val'), DB::raw('count(*) as total'))
@@ -205,20 +217,22 @@ class AdminActivityStatsService
             ->pluck('total', 'date_val')
             ->toArray();
 
-        // 6. Messages
+        // 6. Messages (hors comptes maison et système)
         $messagesQuery = DB::table('messages')
+            ->join('users', 'users.id', '=', 'messages.sender_id')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereBetween('messages.created_at', [$fromStart, $toEnd]);
         if ($code) {
-            $messagesQuery->join('users', 'users.id', '=', 'messages.sender_id')
-                ->where(function ($q) use ($code) {
-                    $q->where('users.country_code', $code)
-                        ->orWhereExists(function ($sub) use ($code) {
-                            $sub->select(DB::raw(1))
-                                ->from('countries')
-                                ->whereColumn('countries.id', 'users.country_id')
-                                ->where('countries.code', $code);
-                        });
-                });
+            $messagesQuery->where(function ($q) use ($code) {
+                $q->where('users.country_code', $code)
+                    ->orWhereExists(function ($sub) use ($code) {
+                        $sub->select(DB::raw(1))
+                            ->from('countries')
+                            ->whereColumn('countries.id', 'users.country_id')
+                            ->where('countries.code', $code);
+                    });
+            });
         }
         $messagesByDate = $messagesQuery
             ->select(DB::raw('DATE(messages.created_at) as date_val'), DB::raw('count(*) as total'))
@@ -299,6 +313,8 @@ class AdminActivityStatsService
     public function getRetention(Carbon $from, Carbon $to, ?string $country = null): array
     {
         $cohortQuery = DB::table('users')
+            ->where('users.is_house_account', false)
+            ->where('users.is_system', false)
             ->whereBetween('users.created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]);
 
         if ($country) {
@@ -381,6 +397,7 @@ class AdminActivityStatsService
     public function getSignupFunnel(Carbon $from, Carbon $to, ?string $country = null): array
     {
         $base = User::query()
+            ->realUsers()
             ->whereBetween('created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]);
 
         if ($country) {

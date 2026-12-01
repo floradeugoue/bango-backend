@@ -4,10 +4,11 @@ namespace App\Notifications\Auth;
 
 use App\Notifications\Concerns\RespectsNotificationPreferences;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class UnknownDeviceReportedNotification extends Notification
+class UnknownDeviceReportedNotification extends Notification implements ShouldQueue
 {
     use Queueable, RespectsNotificationPreferences;
 

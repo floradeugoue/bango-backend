@@ -9,11 +9,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Bastos",
-        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001000",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=udreyboa&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 2,
@@ -25,11 +27,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonanjo",
-        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango !",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001001",
+        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango ! · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=annickoukoko&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 3,
@@ -41,11 +45,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonapriso",
-        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours.",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1589156280159-27698a70f29e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001002",
+        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours. · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rendaikalo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 4,
@@ -57,11 +63,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Santa Barbara",
-        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001003",
+        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=edricell&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 5,
@@ -73,11 +81,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Kotto",
-        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1573497019940-1c28c88b4f3e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001004",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=arcellebappe&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 6,
@@ -89,11 +99,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Mendong",
-        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1541823709867-1b206113eafd?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001005",
+        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=orisanga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 7,
@@ -105,11 +117,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Logpom",
-        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1548142813-c348350df52b?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001006",
+        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ianeyoum&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 8,
@@ -121,11 +135,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonamoussadi",
-        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001007",
+        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=teveriso&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 9,
@@ -137,11 +153,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Tsinga",
-        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1531123897727-8f129e1688ce?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001008",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=abiolaoppo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 10,
@@ -153,11 +171,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bepanda",
-        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1584999734482-05c30ac0b001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001009",
+        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=lrichkotto&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 11,
@@ -169,11 +189,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Emana",
-        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1567532939604-b6b5b0db2604?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001010",
+        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=arineina&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 12,
@@ -185,11 +207,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Ndogbong",
-        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1618077360395-f3068be8e001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001011",
+        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=uniorobe&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 13,
@@ -201,11 +225,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Akwa",
-        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1595152772835-219674b2a8a6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001012",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=uzanneotto&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 14,
@@ -217,11 +243,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Biyem-Assi",
-        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001013",
+        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=hristianouoh&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 15,
@@ -233,11 +261,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonapriso",
-        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1615813967515-e1838c1c5116?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001014",
+        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=anessatangana&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 16,
@@ -249,11 +279,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Santa Barbara",
-        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001015",
+        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aulbarga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 17,
@@ -265,11 +297,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Kotto",
-        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001016",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ellydongo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 18,
@@ -281,11 +315,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Deido",
-        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001017",
+        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ricyenga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 19,
@@ -297,11 +333,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Essos",
-        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001018",
+        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=andraballa&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 20,
@@ -313,11 +351,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonamoussadi",
-        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1513956589380-bad6acb9b9d4?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001019",
+        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ranckgono&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 21,
@@ -329,11 +369,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Tsinga",
-        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001020",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=hristellewona&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 22,
@@ -345,11 +387,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bepanda",
-        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango !",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001021",
+        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango ! · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ergessomba&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 23,
@@ -361,11 +405,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Denver",
-        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours.",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1589156280159-27698a70f29e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001022",
+        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours. · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aetitianana&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 24,
@@ -377,11 +423,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Koweït",
-        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001023",
+        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ionelelibi&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 25,
@@ -393,11 +441,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Akwa",
-        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1573497019940-1c28c88b4f3e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001024",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rnellaambo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 26,
@@ -409,11 +459,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Biyem-Assi",
-        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1541823709867-1b206113eafd?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001025",
+        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=lainiyong&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 27,
@@ -425,11 +477,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonapriso",
-        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1548142813-c348350df52b?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001026",
+        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aissaengue&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 28,
@@ -441,11 +495,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Makepe",
-        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001027",
+        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=hierryella&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 29,
@@ -457,11 +513,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Omnisports",
-        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1531123897727-8f129e1688ce?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001028",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=stellebega&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 30,
@@ -473,11 +531,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Deido",
-        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1584999734482-05c30ac0b001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001029",
+        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=riceiloa&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 31,
@@ -489,11 +549,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Essos",
-        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1567532939604-b6b5b0db2604?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001030",
+        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=adineotso&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 32,
@@ -505,11 +567,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonamoussadi",
-        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1618077360395-f3068be8e001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001031",
+        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=erveamga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 33,
@@ -521,11 +585,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bali",
-        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1595152772835-219674b2a8a6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001032",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ascaleagne&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 34,
@@ -537,11 +603,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Mimboman",
-        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001033",
+        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rnaudokam&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 35,
@@ -553,11 +621,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Denver",
-        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1615813967515-e1838c1c5116?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001034",
+        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=andrineguemo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 36,
@@ -569,11 +639,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Koweït",
-        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001035",
+        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=abriceimo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 37,
@@ -585,11 +657,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Akwa",
-        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001036",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=wladysotsing&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 38,
@@ -601,11 +675,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonanjo",
-        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001037",
+        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=tephanechinda&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 39,
@@ -617,11 +693,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Ngoa-Ekélé",
-        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001038",
+        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ngriduete&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 40,
@@ -633,11 +711,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Makepe",
-        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1513956589380-bad6acb9b9d4?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001039",
+        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=atrickengne&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 41,
@@ -649,11 +729,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Omnisports",
-        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001040",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aellehendjou&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 42,
@@ -665,11 +747,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Deido",
-        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango !",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001041",
+        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango ! · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=uyambo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 43,
@@ -681,11 +765,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Logpom",
-        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours.",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1589156280159-27698a70f29e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001042",
+        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours. · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=riscilleefo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 44,
@@ -697,11 +783,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Odza",
-        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001043",
+        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=onaldalla&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 45,
@@ -713,11 +801,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bali",
-        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1573497019940-1c28c88b4f3e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001044",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=yntycheokam&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 46,
@@ -729,11 +819,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Mimboman",
-        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1541823709867-1b206113eafd?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001045",
+        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=imitrijeumeni&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 47,
@@ -745,11 +837,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Denver",
-        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1548142813-c348350df52b?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001046",
+        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aleriefor&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 48,
@@ -761,11 +855,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Ndogbong",
-        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001047",
+        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=illesnow&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 49,
@@ -777,11 +873,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Bastos",
-        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1531123897727-8f129e1688ce?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001048",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=anielleshu&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 50,
@@ -793,11 +891,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonanjo",
-        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1584999734482-05c30ac0b001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001049",
+        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=odolpheambe&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 51,
@@ -809,11 +909,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Ngoa-Ekélé",
-        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1567532939604-b6b5b0db2604?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001050",
+        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=urielaku&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 52,
@@ -825,11 +927,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Makepe",
-        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1618077360395-f3068be8e001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001051",
+        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=yrilledive&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 53,
@@ -841,11 +945,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Kotto",
-        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1595152772835-219674b2a8a6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001052",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=arissagbor&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 54,
@@ -857,11 +963,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Mendong",
-        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001053",
+        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=omeoesong&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 55,
@@ -873,11 +981,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Logpom",
-        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1615813967515-e1838c1c5116?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001054",
+        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ireilleanyi&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 56,
@@ -889,11 +999,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Odza",
-        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001055",
+        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ilfriedon&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 57,
@@ -905,11 +1017,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bali",
-        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001056",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=osianehi&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 58,
@@ -921,11 +1035,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bepanda",
-        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001057",
+        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ertrandwane&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 59,
@@ -937,11 +1053,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Emana",
-        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001058",
+        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=larissejoh&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 60,
@@ -953,11 +1071,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Ndogbong",
-        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1513956589380-bad6acb9b9d4?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001059",
+        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=vesumarou&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 61,
@@ -969,11 +1089,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Bastos",
-        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001060",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=atianaello&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 62,
@@ -985,11 +1107,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonanjo",
-        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango !",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001061",
+        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango ! · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=idierminatou&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 63,
@@ -1001,11 +1125,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonapriso",
-        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours.",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1589156280159-27698a70f29e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001062",
+        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours. · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=dithadimatou&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 64,
@@ -1017,11 +1143,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Santa Barbara",
-        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001063",
+        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ervaisouba&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 65,
@@ -1033,11 +1161,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Kotto",
-        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1573497019940-1c28c88b4f3e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001064",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=eatricebba&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 66,
@@ -1049,11 +1179,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Mendong",
-        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1541823709867-1b206113eafd?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001065",
+        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=evinohamadou&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 67,
@@ -1065,11 +1197,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Logpom",
-        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1548142813-c348350df52b?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001066",
+        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ortenselhadji&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 68,
@@ -1081,11 +1215,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonamoussadi",
-        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001067",
+        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=andryissatou&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 69,
@@ -1097,11 +1233,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Tsinga",
-        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1531123897727-8f129e1688ce?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001068",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=oniaadjo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 70,
@@ -1113,11 +1251,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bepanda",
-        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1584999734482-05c30ac0b001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001069",
+        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=oelboa&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 71,
@@ -1129,11 +1269,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Emana",
-        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1567532939604-b6b5b0db2604?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001070",
+        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=hantaloukoko&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 72,
@@ -1145,11 +1287,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Ndogbong",
-        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1618077360395-f3068be8e001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001071",
+        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aximeikalo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 73,
@@ -1161,11 +1305,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Akwa",
-        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1595152772835-219674b2a8a6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001072",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=osineell&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 74,
@@ -1177,11 +1323,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Biyem-Assi",
-        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001073",
+        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rthurbappe&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 75,
@@ -1193,11 +1341,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonapriso",
-        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1615813967515-e1838c1c5116?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001074",
+        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=eanneanga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 76,
@@ -1209,11 +1359,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Santa Barbara",
-        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001075",
+        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rmelyoum&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 77,
@@ -1225,11 +1377,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Kotto",
-        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001076",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rmelleriso&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 78,
@@ -1241,11 +1395,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Deido",
-        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001077",
+        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=rosperoppo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 79,
@@ -1257,11 +1413,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Essos",
-        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001078",
+        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ivianekotto&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 80,
@@ -1273,11 +1431,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonamoussadi",
-        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1513956589380-bad6acb9b9d4?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001079",
+        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=hislainina&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 81,
@@ -1289,11 +1449,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Tsinga",
-        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001080",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d'IA et de football ⚽ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=lineobe&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 82,
@@ -1305,11 +1467,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bepanda",
-        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango !",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001081",
+        "bio": "Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango ! · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=umarouotto&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 83,
@@ -1321,11 +1485,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Denver",
-        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours.",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1589156280159-27698a70f29e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001082",
+        "bio": "Entrepreneur & créateur de contenu sur Yaoundé 🇨🇲 On avance toujours. · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ydieouoh&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 84,
@@ -1337,11 +1503,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Koweït",
-        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001083",
+        "bio": "Amoureux inconditionnel du poisson braisé et des couchers de soleil à Kribi 🌊 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ellotangana&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 85,
@@ -1353,11 +1521,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Akwa",
-        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1573497019940-1c28c88b4f3e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001084",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Architecte d'intérieur & passionnée de déco afro-moderne 🛋️🌿 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=iselebarga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 86,
@@ -1369,11 +1539,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Biyem-Assi",
-        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1541823709867-1b206113eafd?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001085",
+        "bio": "Passionné de streetwear africain et de culture urbaine camerounaise 🇨🇲🔥 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=oubadongo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 87,
@@ -1385,11 +1557,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonapriso",
-        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1548142813-c348350df52b?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001086",
+        "bio": "Pharmacienne en formation, amoureuse des livres et de musique live 🎷 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=adimatouyenga&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 88,
@@ -1401,11 +1575,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Makepe",
-        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001087",
+        "bio": "Développeur web à Akwa. Le code, le café et le mboa 💻☕ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ohamadouballa&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 89,
@@ -1417,11 +1593,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Omnisports",
-        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1531123897727-8f129e1688ce?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001088",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Créatrice de mode & accessoires pagne. Rendez-vous au sommet ✨👗 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=issatougono&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 90,
@@ -1433,11 +1611,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Deido",
-        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1584999734482-05c30ac0b001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001089",
+        "bio": "Footballeur du dimanche matin et analyste de comptoir le soir ⚽😂 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=bbawona&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 91,
@@ -1449,11 +1629,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Essos",
-        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1567532939604-b6b5b0db2604?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001090",
+        "bio": "Toujours à la recherche des meilleurs restaurants et snacks du 237 🍴 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=minatoussomba&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 92,
@@ -1465,11 +1647,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonamoussadi",
-        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1618077360395-f3068be8e001?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001091",
+        "bio": "Vidéaste & photographe urbain à Douala. Capturer l'âme de ma ville 📸 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=akunana&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 93,
@@ -1481,11 +1665,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bali",
-        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1595152772835-219674b2a8a6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001092",
-        "is_verified": true,
-        "badge": "none"
+        "bio": "Enseignante passionnée, engagée pour l'éducation des jeunes filles 📚 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=aimounaelibi&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 94,
@@ -1497,11 +1683,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Mimboman",
-        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001093",
+        "bio": "Gestionnaire de projets & amatrice de randonnée au Mont Cameroun ⛰️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=shuambo&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 95,
@@ -1513,11 +1701,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Denver",
-        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1615813967515-e1838c1c5116?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001094",
+        "bio": "Artiste chanteur indépendant. Vivre de sa passion ou rien 🎤🎵 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=adidjaiyong&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 96,
@@ -1529,11 +1719,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Koweït",
-        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001095",
+        "bio": "Avocat stagiaire, défenseur des droits et grand amateur de jazz ⚖️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=ambeengue&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 97,
@@ -1545,11 +1737,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Akwa",
-        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001096",
-        "is_verified": true,
-        "badge": "creator"
+        "bio": "Graphiste freelance & illustrateur. Je transforme vos idées en visuels 🎨 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=nowella&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
+        "is_verified": false,
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 98,
@@ -1561,11 +1755,13 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Bonanjo",
-        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001097",
+        "bio": "Fitness enthusiast & coach bien-être. Discipline et régularité 💪🏾 · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=forbega&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 99,
@@ -1577,11 +1773,13 @@
         "city": "Yaoundé",
         "city_slug": "yaounde",
         "neighbourhood": "Ngoa-Ekélé",
-        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001098",
+        "bio": "Commerçante à Bonamoussadi. Qualité, sourire et livraison partout 🛍️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=gumiloa&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     },
     {
         "index": 100,
@@ -1593,10 +1791,12 @@
         "city": "Douala",
         "city_slug": "douala",
         "neighbourhood": "Makepe",
-        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️",
-        "avatar_url": "https:\/\/images.unsplash.com\/photo-1513956589380-bad6acb9b9d4?w=500&auto=format&fit=crop&q=80",
-        "phone": "+237690001099",
+        "bio": "Journaliste en herbe, curieux de tout ce qui bouge au Cameroun 🎙️ · Studio BANGO",
+        "avatar_url": "https://api.dicebear.com/9.x/adventurer/png?seed=hiotso&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf",
+        "phone": null,
         "is_verified": false,
-        "badge": "none"
+        "badge": "none",
+        "is_house_account": true,
+        "studio_theme": "vie_de_quartier"
     }
 ]

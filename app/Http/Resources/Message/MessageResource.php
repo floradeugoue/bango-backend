@@ -46,15 +46,23 @@ class MessageResource extends JsonResource
                     ];
                 }
 
+                $badge = $this->sender->is_house_account ? 'none' : ($this->sender->badge ?? 'none');
+
                 return [
                     'id' => $this->sender->id,
                     'name' => $this->sender->display_name ?: $this->sender->name,
                     'handle' => $this->sender->handle,
                     'username' => $this->sender->username ?? $this->sender->handle,
                     'avatar_url' => $this->sender->avatar_url ?? $this->sender->avatar,
-                    'is_verified' => (bool) $this->sender->is_verified,
-                    'certified' => (bool) ($this->sender->is_certified ?? false),
-                    'is_certified' => (bool) ($this->sender->is_certified ?? false),
+                    'badge' => $badge,
+                    'is_official' => $badge === 'official',
+                    'is_house_account' => (bool) ($this->sender->is_house_account ?? false),
+                    'isHouseAccount' => (bool) ($this->sender->is_house_account ?? false),
+                    'studio_label' => ($this->sender->is_house_account ?? false) ? 'Studio BANGO' : null,
+                    'studioLabel' => ($this->sender->is_house_account ?? false) ? 'Studio BANGO' : null,
+                    'is_verified' => (bool) ($this->sender->is_verified && ! $this->sender->is_house_account && $badge !== 'official'),
+                    'certified' => (bool) (($this->sender->is_certified ?? false) && ! $this->sender->is_house_account),
+                    'is_certified' => (bool) (($this->sender->is_certified ?? false) && ! $this->sender->is_house_account),
                 ];
             }),
             'on_behalf_of' => (function () {

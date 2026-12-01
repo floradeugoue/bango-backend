@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\Auth\SendWhatsAppOtpJob;
 use App\Models\Auth\Role;
 use App\Models\User;
-use App\Services\WhatsApp\WhatsAppCloudService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -15,10 +15,6 @@ use Illuminate\Support\Str;
 
 class PhoneSignupController extends Controller
 {
-    public function __construct(
-        protected WhatsAppCloudService $whatsAppService
-    ) {}
-
     /**
      * Start the phone signup flow by verifying number uniqueness, applying rate limits,
      * generating an OTP challenge, and sending the verification code via WhatsApp Cloud API.
@@ -97,8 +93,8 @@ class PhoneSignupController extends Controller
 
         Cache::put('signup_challenge:'.$challenge, $challengeData, $ttlSeconds);
 
-        // 5. Envoi du code par WhatsApp Cloud API
-        $this->whatsAppService->sendOtp($normalizedPhone, $code);
+        // 5. Envoi du code par WhatsApp Cloud API en file d'attente (ShouldQueue)
+        SendWhatsAppOtpJob::dispatch($normalizedPhone, $code);
 
         return response()->json([
             'challenge' => $challenge,

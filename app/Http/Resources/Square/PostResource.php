@@ -57,10 +57,11 @@ class PostResource extends JsonResource
 
         $page = $this->page_id ? ($this->relationLoaded('page') ? $this->page : Page::find($this->page_id)) : null;
 
+        $isHouseAuthor = ! $page && (bool) ($this->user?->is_house_account ?? false);
         $authorName = $page ? $page->name : ($this->user?->display_name ?: ($this->user?->name ?? 'Utilisateur'));
         $authorAvatar = $page ? $page->logo_url : $this->user?->avatar_url;
-        $authorVerified = $page ? $page->isCertified() : (bool) ($this->user?->is_verified ?? false);
-        $authorBadge = $page ? ($page->isCertified() ? 'page_certified' : 'none') : ($this->user?->badge ?? 'none');
+        $authorBadge = $page ? ($page->isCertified() ? 'page_certified' : 'none') : ($isHouseAuthor ? 'none' : ($this->user?->badge ?? 'none'));
+        $authorVerified = $page ? $page->isCertified() : (bool) (($this->user?->is_verified ?? false) && ! $isHouseAuthor && $authorBadge !== 'official');
         $authorMeta = $page ? ($page->handle ? '@'.$page->handle : null) : ($this->user?->handle ? '@'.$this->user->handle : null);
 
         return [
@@ -86,6 +87,12 @@ class PostResource extends JsonResource
             'author_certified' => $page ? $page->isCertified() : (bool) ($this->user?->is_certified ?? false),
             'authorBadge' => $authorBadge,
             'author_badge' => $authorBadge,
+            'authorIsOfficial' => $authorBadge === 'official',
+            'author_is_official' => $authorBadge === 'official',
+            'authorIsHouseAccount' => $isHouseAuthor,
+            'author_is_house_account' => $isHouseAuthor,
+            'authorStudioLabel' => $isHouseAuthor ? 'Studio BANGO' : null,
+            'author_studio_label' => $isHouseAuthor ? 'Studio BANGO' : null,
             'authorMeta' => $authorMeta,
 
             // Sponsoring / Publicité BO

@@ -6,8 +6,6 @@ use App\Enums\Media\MediaProcessingStatus;
 use App\Enums\Square\PostAudience;
 use App\Enums\Square\PostMediaKind;
 use App\Models\Square\Post;
-use App\Models\Square\PostComment;
-use App\Models\Square\PostLike;
 use App\Models\Square\PostMedia;
 use App\Models\User;
 use Carbon\Carbon;
@@ -16,26 +14,25 @@ use Illuminate\Console\Command;
 class InjectSquarePostsCommand extends Command
 {
     /**
-     * The name and signature of the console command.
-     *
      * @var string
      */
-    protected $signature = 'square:inject 
+    protected $signature = 'square:inject
                             {--count=5 : Nombre de posts à injecter dans le Square}
                             {--all : Injecter tous les posts restants du réservoir}';
 
     /**
-     * The console command description.
-     *
      * @var string
      */
-    protected $description = 'Injecte progressivement de nouveaux posts du réservoir de 150 posts dans le fil Square';
+    protected $description = '[LOCAL UNIQUEMENT] Injecte des posts de démonstration uniquement depuis des comptes maison Studio BANGO (sans engagement automatique)';
 
-    /**
-     * Execute the console command.
-     */
     public function handle(): int
     {
+        if (app()->isProduction()) {
+            $this->error('square:inject est désactivé en production. Utilisez le Studio BANGO (/admin/studio/posts et studio:publish).');
+
+            return self::FAILURE;
+        }
+
         $postsFile = database_path('data/bango_square_posts.json');
         if (! file_exists($postsFile)) {
             $this->error("Fichier de posts introuvable : {$postsFile}");
@@ -43,59 +40,49 @@ class InjectSquarePostsCommand extends Command
             return self::FAILURE;
         }
 
-        $allPosts = json_decode(file_get_contents($postsFile), true);
+        $allPosts = json_decode((string) file_get_contents($postsFile), true);
         if (empty($allPosts)) {
             $this->error('Aucun post disponible dans le fichier.');
 
             return self::FAILURE;
         }
 
-        // Récupération des clés déjà injectées
+        // Strictement limité aux comptes maison actifs : aucun repli sur les vrais comptes
+        $houseAccounts = User::query()
+            ->where('is_house_account', true)
+            ->where('status', 'active')
+            ->get();
+
+        if ($houseAccounts->isEmpty()) {
+            $this->error('Aucun compte maison actif trouvé. Aucun repli sur de vrais utilisateurs n\'est autorisé.');
+
+            return self::FAILURE;
+        }
+
         $existingKeys = Post::whereIn('idempotency_key', array_column($allPosts, 'id'))
             ->pluck('idempotency_key')
             ->flip()
             ->all();
 
-        // Filtrer les posts non encore injectés
         $pendingPosts = array_filter($allPosts, fn ($p) => ! isset($existingKeys[$p['id']]));
-
         $pendingCount = count($pendingPosts);
-        $this->info('Nombre total de posts dans le réservoir : '.count($allPosts));
-        $this->info('Posts déjà publiés : '.count($existingKeys));
-        $this->info("Posts en attente d'injection : {$pendingCount}");
 
         if ($pendingCount === 0) {
-            $this->warn('Tous les 150 posts ont déjà été injectés dans le Square !');
+            $this->warn('Tous les posts du réservoir ont déjà été publiés.');
 
             return self::SUCCESS;
         }
 
         $countToInject = $this->option('all') ? $pendingCount : (int) $this->option('count');
         $countToInject = min($countToInject, $pendingCount);
-
-        // Récupération des profils communautaires disponibles
-        $communityUsers = User::where('email', 'like', '%_bango@bangoapp.com')->get();
-        if ($communityUsers->isEmpty()) {
-            $communityUsers = User::where('badge', '!=', 'admin')->limit(100)->get();
-        }
-
-        if ($communityUsers->isEmpty()) {
-            $this->error('Aucun profil utilisateur trouvé pour publier les posts. Lancez d\'abord CommunityProfilesSeeder.');
-
-            return self::FAILURE;
-        }
-
         $postsToProcess = array_slice($pendingPosts, 0, $countToInject);
-        $this->info("🚀 Injection de {$countToInject} post(s) en cours...");
 
         $now = Carbon::now();
         $injected = 0;
 
         foreach ($postsToProcess as $idx => $postData) {
-            $author = $communityUsers->random();
-
-            // Si plusieurs posts sont injectés en un lot, on décale légèrement de quelques minutes
-            $createdAt = (clone $now)->subMinutes(($countToInject - $idx - 1) * rand(2, 6));
+            $author = $houseAccounts->random();
+            $createdAt = (clone $now)->subMinutes(($countToInject - $idx - 1) * random_int(2, 6));
 
             $post = Post::create([
                 'user_id' => $author->id,
@@ -105,13 +92,14 @@ class InjectSquarePostsCommand extends Command
                 'comments_closed' => false,
                 'allow_share' => true,
                 'hide_likes' => false,
-                'place_label' => $postData['place_label'],
+                'place_label' => $postData['place_label'] ?? null,
                 'place_city' => $author->city,
                 'place_neighbourhood' => $author->neighbourhood,
                 'idempotency_key' => $postData['id'],
-                'likes_count' => rand(1, 15),
-                'comments_count' => rand(0, 4),
-                'views_count' => rand(25, 180),
+                'likes_count' => 0,
+                'comments_count' => 0,
+                'views_count' => 0,
+                'ai_generated' => (bool) ($postData['ai_generated'] ?? false),
                 'created_at' => $createdAt,
                 'updated_at' => $createdAt,
             ]);
@@ -134,63 +122,10 @@ class InjectSquarePostsCommand extends Command
                 ]);
             }
 
-            // Génération des vrais Likes réels (4 à 12 profils)
-            $availableLikers = $communityUsers->filter(fn ($u) => $u->id !== $author->id)->shuffle();
-            $likeCount = min(rand(4, 12), $availableLikers->count());
-            $likers = $availableLikers->take($likeCount);
-
-            foreach ($likers as $liker) {
-                PostLike::firstOrCreate([
-                    'post_id' => $post->id,
-                    'user_id' => $liker->id,
-                ], [
-                    'created_at' => (clone $createdAt)->addMinutes(rand(1, 20)),
-                ]);
-            }
-
-            // Génération des vrais Commentaires réels (1 à 4 profils)
-            $commentsLibraryFile = database_path('data/bango_comments.json');
-            $commentsList = file_exists($commentsLibraryFile) ? json_decode(file_get_contents($commentsLibraryFile), true) : [];
-
-            if (! empty($commentsList)) {
-                $availableCommenters = $availableLikers->diff($likers);
-                if ($availableCommenters->isEmpty()) {
-                    $availableCommenters = $availableLikers;
-                }
-                $commentCount = min(rand(1, 4), $availableCommenters->count());
-                $commenters = $availableCommenters->take($commentCount);
-
-                foreach ($commenters as $commenter) {
-                    $body = $commentsList[array_rand($commentsList)];
-                    $commentTime = (clone $createdAt)->addMinutes(rand(3, 45));
-
-                    PostComment::create([
-                        'post_id' => $post->id,
-                        'user_id' => $commenter->id,
-                        'body' => $body,
-                        'language' => 'fr',
-                        'likes_count' => rand(0, 3),
-                        'created_at' => $commentTime,
-                        'updated_at' => $commentTime,
-                    ]);
-                }
-            }
-
-            // Synchronisation exacte des compteurs
-            $actualLikes = PostLike::where('post_id', $post->id)->count();
-            $actualComments = PostComment::where('post_id', $post->id)->count();
-            $post->update([
-                'likes_count' => $actualLikes,
-                'comments_count' => $actualComments,
-            ]);
-
             $injected++;
-            $shortBody = mb_substr($postData['body'], 0, 45).'...';
-            $this->line("  [{$postData['id']}] Publié par @{$author->handle} ({$author->city}) : \"{$shortBody}\" ({$actualLikes} likes, {$actualComments} comms)");
         }
 
-        $remaining = $pendingCount - $injected;
-        $this->info("✅ {$injected} post(s) injecté(s) avec succès ! Reste en réserve : {$remaining} post(s).");
+        $this->info("{$injected} post(s) publié(s) depuis les comptes maison (sans faux J'aime ni faux commentaires).");
 
         return self::SUCCESS;
     }

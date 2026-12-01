@@ -31,11 +31,14 @@ use App\Policies\SupportTicketPolicy;
 use App\Services\Boost\CampaignEligibilityService;
 use App\Services\Payment\Contracts\PaymentGatewayInterface;
 use App\Services\Payment\PaymentGatewayManager;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Notifications\Events\NotificationSending;
 use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 
@@ -64,6 +67,12 @@ class AppServiceProvider extends ServiceProvider
         Passport::tokensExpireIn(now()->addDays(7));
         Passport::refreshTokensExpireIn(now()->addDays(30));
         Passport::personalAccessTokensExpireIn(now()->addDays(7));
+
+        RateLimiter::for('neighbourhood-submission', function (Request $request) {
+            return Limit::perHour(10)->by(
+                $request->user()?->id ? 'user:'.$request->user()->id : 'ip:'.$request->ip()
+            );
+        });
 
         Gate::policy(
             Post::class,

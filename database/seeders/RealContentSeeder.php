@@ -67,7 +67,7 @@ class RealContentSeeder extends Seeder
         $akwa = Neighbourhood::where('name', 'Akwa')->first();
         $kotto = Neighbourhood::where('name', 'Kotto')->first();
 
-        $defaultPassword = Hash::make('Bango2026!');
+        $defaultPassword = Hash::make(Str::random(40));
         $userRole = Role::where('slug', 'user')->first() ?? Role::first();
 
         // -------------------------------------------------------------

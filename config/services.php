@@ -92,4 +92,8 @@ return [
         'template_lang' => env('WHATSAPP_TEMPLATE_LANG', 'fr'),
     ],
 
+    'reviewer' => [
+        'password' => env('REVIEWER_PASSWORD'),
+    ],
+
 ];

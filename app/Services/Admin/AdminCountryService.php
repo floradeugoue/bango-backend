@@ -57,8 +57,8 @@ class AdminCountryService
             // Si l'opérateur a les droits, on ajoute les statistiques réelles
             if ($canViewMetrics && $record) {
                 $countryData['metrics'] = [
-                    'users_count' => User::where('country_id', $record->id)->count(),
-                    'listings_count' => Listing::whereHas('owner', fn ($q) => $q->where('country_id', $record->id))->count(),
+                    'users_count' => User::realUsers()->where('country_id', $record->id)->count(),
+                    'listings_count' => Listing::whereHas('owner', fn ($q) => $q->realUsers()->where('country_id', $record->id))->count(),
                 ];
             }
 

@@ -113,10 +113,11 @@ class ReelResource extends JsonResource
             }
         }
 
+        $isHouseAuthor = ! $page && (bool) ($author?->is_house_account ?? false);
         $reelAuthorName = $page ? $page->name : ($author?->display_name ?: ($author?->name ?? 'Anonyme'));
-        $reelAuthorVerified = $page ? $page->isCertified() : (bool) ($author?->is_verified ?? false);
-        $reelAuthorCertified = $page ? $page->isCertified() : (bool) ($author?->is_certified ?? false);
-        $reelAuthorBadge = $page ? ($page->isCertified() ? 'page_certified' : 'none') : $author?->badge;
+        $reelAuthorBadge = $page ? ($page->isCertified() ? 'page_certified' : 'none') : ($isHouseAuthor ? 'none' : ($author?->badge ?? 'none'));
+        $reelAuthorVerified = $page ? $page->isCertified() : (bool) (($author?->is_verified ?? false) && ! $isHouseAuthor && $reelAuthorBadge !== 'official');
+        $reelAuthorCertified = $page ? $page->isCertified() : (bool) (($author?->is_certified ?? false) && ! $isHouseAuthor);
         $reelHandle = '@'.($page ? $page->handle : ($author?->handle ?? 'user'));
         $authorAvatar = $page ? $page->logo_url : $author?->avatar_url;
 
@@ -147,6 +148,12 @@ class ReelResource extends JsonResource
             'author_certified' => $reelAuthorCertified,
             'authorBadge' => $reelAuthorBadge,
             'author_badge' => $reelAuthorBadge,
+            'authorIsOfficial' => $reelAuthorBadge === 'official',
+            'author_is_official' => $reelAuthorBadge === 'official',
+            'authorIsHouseAccount' => $isHouseAuthor,
+            'author_is_house_account' => $isHouseAuthor,
+            'authorStudioLabel' => $isHouseAuthor ? 'Studio BANGO' : null,
+            'author_studio_label' => $isHouseAuthor ? 'Studio BANGO' : null,
             'authorMeta' => $authorMeta,
             'author_meta' => $authorMeta,
             'is_sponsored' => (bool) ($this->is_sponsored ?? false),

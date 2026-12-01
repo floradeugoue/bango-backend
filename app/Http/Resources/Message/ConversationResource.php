@@ -97,10 +97,24 @@ class ConversationResource extends JsonResource
             return ConversationMemberResource::collection($members);
         });
 
+        $peerIsHouseAccount = false;
+        if ($this->type === ConversationType::Direct && $currentUserId) {
+            $peerMember = $this->members->firstWhere('user_id', '!=', $currentUserId);
+            $peerIsHouseAccount = (bool) ($peerMember?->user?->is_house_account ?? false);
+        }
+
+        $metadata = $this->metadata ?? [];
+        if ($peerIsHouseAccount && ! isset($metadata['studio_label'])) {
+            $metadata['studio_label'] = 'Studio BANGO';
+            $metadata['is_house_account'] = true;
+        }
+
         return [
             'id' => (string) $this->id,
             'thread_id' => (string) $this->id,
             'type' => $this->type->value,
+            'peer_is_house_account' => $peerIsHouseAccount,
+            'peer_studio_label' => $peerIsHouseAccount ? 'Studio BANGO' : null,
             'page_id' => $this->page_id ? (int) $this->page_id : null,
             'page' => $page ? [
                 'id' => (int) $page->id,
@@ -213,7 +227,7 @@ class ConversationResource extends JsonResource
                     'avatar_url' => $assignedUser->avatar_url,
                 ];
             })(),
-            'metadata' => $this->metadata ?? [],
+            'metadata' => $metadata,
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

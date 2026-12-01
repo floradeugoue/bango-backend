@@ -16,14 +16,16 @@ class EmergingCreatorResource extends JsonResource
         /** @var User|null $currentUser */
         $currentUser = $request->user();
 
-        $badge = $this->badge ?? 'none';
+        $badge = $this->is_house_account ? 'none' : ($this->badge ?? 'none');
         $isLapsed = (bool) ($this->verification_lapsed ?? false);
         $isActiveBadge = ($badge !== 'none' && ! $isLapsed);
+        $isVerifiedBadge = ($isActiveBadge && $badge !== 'official' && ! $this->is_house_account);
 
         $badges = match ($badge) {
             'double' => ['Bailleur', 'Agent'],
             'landlord' => ['Bailleur'],
             'agent' => ['Agent'],
+            'official' => ['Officiel'],
             default => [],
         };
 
@@ -37,8 +39,10 @@ class EmergingCreatorResource extends JsonResource
             'avatarUrl' => $this->avatar_url,
             'badge' => $isActiveBadge ? $badge : 'none',
             'badges' => $badges,
-            'is_verified' => (bool) ($this->is_verified && ! $isLapsed),
-            'verified' => $isActiveBadge,
+            'is_verified' => (bool) ($this->is_verified && ! $isLapsed && $badge !== 'official' && ! $this->is_house_account),
+            'verified' => $isVerifiedBadge,
+            'is_official' => $badge === 'official',
+            'isOfficial' => $badge === 'official',
             'account_type' => $this->account_type,
             'place' => $place,
             'bio' => (string) ($this->bio ?? ''),

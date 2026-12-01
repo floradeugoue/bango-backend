@@ -37,52 +37,6 @@ $lastNames = [
 $doualaHoods = ['Akwa', 'Bonanjo', 'Bonapriso', 'Makepe', 'Kotto', 'Deido', 'Logpom', 'Bonamoussadi', 'Bali', 'Bepanda', 'Denver', 'Ndogbong'];
 $yaoundeHoods = ['Bastos', 'Biyem-Assi', 'Ngoa-Ekélé', 'Santa Barbara', 'Omnisports', 'Mendong', 'Essos', 'Odza', 'Tsinga', 'Mimboman', 'Emana', 'Koweït'];
 
-$femaleAvatars = [
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1548142813-c348350df52b?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1614283233556-f35b0c801ef1?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1615813967515-e1838c1c5116?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&auto=format&fit=crop&q=80',
-];
-
-$maleAvatars = [
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1541823709867-1b206113eafd?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1534751516642-a171edd26503?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1584999734482-05c30ac0b001?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1615109398623-88346a601842?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1618077360395-f3068be8e001?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1607990281513-2c110aef5ba8?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1528892952291-009c663ce843?w=500&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=500&auto=format&fit=crop&q=80',
-];
-
 $bios = [
     'Étudiant à Ngoa-Ekélé 🎓 Passionné de tech, d\'IA et de football ⚽',
     'Douala girl in love with fashion & food 🥘✨ Bienvenue sur mon Bango !',
@@ -130,9 +84,9 @@ for ($i = 0; $i < 100; $i++) {
     $citySlug = $isDouala ? 'douala' : 'yaounde';
     $hood = $isDouala ? $doualaHoods[$i % count($doualaHoods)] : $yaoundeHoods[$i % count($yaoundeHoods)];
 
-    $avatarList = $isFemale ? $femaleAvatars : $maleAvatars;
-    $avatar = $avatarList[$i % count($avatarList)];
-    $bio = $bios[$i % count($bios)];
+    $seed = urlencode($handle);
+    $avatar = "https://api.dicebear.com/9.x/adventurer/png?seed={$seed}&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf";
+    $bio = $bios[$i % count($bios)].' · Studio BANGO';
 
     $profiles[] = [
         'index' => $i + 1,
@@ -146,9 +100,11 @@ for ($i = 0; $i < 100; $i++) {
         'neighbourhood' => $hood,
         'bio' => $bio,
         'avatar_url' => $avatar,
-        'phone' => '+23769'.str_pad($i + 1000, 7, '0', STR_PAD_LEFT),
-        'is_verified' => ($i % 4 === 0),
-        'badge' => ($i % 8 === 0) ? 'creator' : 'none',
+        'phone' => null,
+        'is_house_account' => true,
+        'studio_theme' => 'vie_de_quartier',
+        'is_verified' => false,
+        'badge' => 'none',
     ];
 }
 

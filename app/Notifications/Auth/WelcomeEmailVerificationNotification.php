@@ -32,20 +32,28 @@ class WelcomeEmailVerificationNotification extends Notification implements Shoul
 
     public function toMail(object $notifiable): MailMessage
     {
-        // Enregistrer ou mettre à jour le code dans la table des OTPs (contexte email_verification)
-        Otp::updateOrCreate(
-            [
-                'identifier' => $notifiable->email,
-                'channel' => 'email',
-                'context' => 'email_verification',
-            ],
-            [
-                'code' => Hash::make($this->code),
-                'attempts' => 0,
-                'expires_at' => Carbon::now()->addHours(24),
-                'locked_until' => null,
-            ]
-        );
+        // Enregistrer le code uniquement s'il n'a pas déjà été persisté avant la mise en file
+        $existingOtp = Otp::where('identifier', $notifiable->email)
+            ->where('channel', 'email')
+            ->where('context', 'email_verification')
+            ->where('expires_at', '>', Carbon::now())
+            ->exists();
+
+        if (! $existingOtp) {
+            Otp::updateOrCreate(
+                [
+                    'identifier' => $notifiable->email,
+                    'channel' => 'email',
+                    'context' => 'email_verification',
+                ],
+                [
+                    'code' => Hash::make($this->code),
+                    'attempts' => 0,
+                    'expires_at' => Carbon::now()->addHours(24),
+                    'locked_until' => null,
+                ]
+            );
+        }
 
         $verificationUrl = URL::temporarySignedRoute(
             'api.auth.email.verify.link',

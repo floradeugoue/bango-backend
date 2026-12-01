@@ -30,19 +30,21 @@ class TrendsService
         $fourteenDaysAgo = $now->copy()->subDays(14);
         $normalizedCountry = $country && trim($country) !== '' ? strtoupper(trim($country)) : null;
 
-        // 1. Top hashtags des 7 derniers jours (filtré par pays si spécifié)
+        // 1. Top hashtags des 7 derniers jours (filtré par pays si spécifié, hors comptes maison)
         $postsCurrentQuery = DB::table('post_hashtag')
             ->join('posts', 'post_hashtag.post_id', '=', 'posts.id')
+            ->join('users as post_authors_cur', 'posts.user_id', '=', 'post_authors_cur.id')
+            ->where('post_authors_cur.is_house_account', false)
+            ->where('post_authors_cur.is_system', false)
             ->whereNull('posts.deleted_at')
             ->where('posts.created_at', '>=', $sevenDaysAgo)
             ->where('posts.created_at', '<=', $now);
 
         if ($normalizedCountry) {
-            $postsCurrentQuery->join('users', 'posts.user_id', '=', 'users.id')
-                ->where(function ($q) use ($normalizedCountry) {
-                    $q->where('users.country_code', $normalizedCountry)
-                        ->orWhere('users.country_code', strtolower($normalizedCountry));
-                });
+            $postsCurrentQuery->where(function ($q) use ($normalizedCountry) {
+                $q->where('post_authors_cur.country_code', $normalizedCountry)
+                    ->orWhere('post_authors_cur.country_code', strtolower($normalizedCountry));
+            });
         }
 
         $recentCounts = $postsCurrentQuery
@@ -184,8 +186,9 @@ class TrendsService
             return $snd;
         })->sortByDesc('recent_uses_count')->values();
 
-        // 3. Créateurs émergents réels
+        // 3. Créateurs émergents réels (hors comptes maison et comptes système)
         $creatorsQuery = User::query()
+            ->realUsers()
             ->where('status', 'active')
             ->where('is_private', false)
             ->whereNull('deleted_at')

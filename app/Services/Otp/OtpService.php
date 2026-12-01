@@ -4,8 +4,8 @@ namespace App\Services\Otp;
 
 use App\Enums\OtpChannel;
 use App\Enums\OtpFailure;
+use App\Jobs\Auth\SendOtpMessageJob;
 use App\Models\Auth\Otp;
-use App\Services\Sms\ZomloaSmsService;
 use Exception;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -13,11 +13,6 @@ use Illuminate\Support\Facades\RateLimiter;
 
 class OtpService
 {
-    public function __construct(
-        protected OtpEmailService $emailService,
-        protected ZomloaSmsService $smsService
-    ) {}
-
     /**
      * Send an OTP via the specified channel.
      * Returns an array with an error response if failed (rate limit, etc.),
@@ -55,13 +50,8 @@ class OtpService
         );
 
         try {
-            if ($channel === OtpChannel::Email) {
-                Log::info('OTP email send requested', ['email' => $identifier, 'context' => $context]);
-                $this->emailService->send($identifier, $code);
-            } elseif ($channel === OtpChannel::Sms) {
-                Log::info('OTP SMS send requested', ['phone' => $identifier, 'context' => $context]);
-                $this->smsService->send($identifier, "Ton code BANGO est : {$code}. Il expire dans {$ttlMinutes} minutes.");
-            }
+            Log::info('OTP send queued', ['identifier' => $identifier, 'channel' => $channel->value, 'context' => $context]);
+            SendOtpMessageJob::dispatch($identifier, $channel, $code, $ttlMinutes);
         } catch (Exception $e) {
             Otp::where('identifier', $identifier)
                 ->where('channel', $channel->value)

@@ -24,13 +24,18 @@ class PersonSuggestionResource extends JsonResource
             $neighbourhood = $this->neighbourhood->name;
         }
 
+        $badge = $this->is_house_account ? 'none' : ($this->badge ?? 'none');
+
         return [
             'id' => (string) $this->id,
             'name' => $this->display_name ?: $this->name,
             'handle' => $this->handle ?? '',
             'avatar_url' => $this->avatar_url,
-            'is_verified' => (bool) ($this->is_verified ?? false),
-            'badge' => $this->badge ?? 'none',
+            'is_verified' => (bool) (($this->is_verified ?? false) && ! $this->is_house_account && $badge !== 'official'),
+            'badge' => $badge,
+            'is_official' => $badge === 'official',
+            'is_house_account' => (bool) ($this->is_house_account ?? false),
+            'studio_label' => $this->is_house_account ? 'Studio BANGO' : null,
             'city' => $city,
             'neighbourhood' => $neighbourhood,
             'reason' => (string) ($this->reason ?? 'city'),

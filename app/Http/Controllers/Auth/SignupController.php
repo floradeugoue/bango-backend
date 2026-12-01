@@ -81,13 +81,11 @@ class SignupController extends Controller
 
         $user->save();
 
-        dispatch(function () use ($user) {
-            try {
-                $user->sendWelcomeEmailVerificationNotification();
-            } catch (\Throwable $e) {
-                Log::warning('Échec envoi email de bienvenue à l\'inscription : '.$e->getMessage());
-            }
-        })->afterResponse();
+        try {
+            $user->sendWelcomeEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            Log::warning('Échec mise en file de l\'email de bienvenue à l\'inscription : '.$e->getMessage());
+        }
 
         if (! empty($user->name)) {
             app(AutomatedTextFilterService::class)->scanText($user->name, 'user', $user->id, $user);

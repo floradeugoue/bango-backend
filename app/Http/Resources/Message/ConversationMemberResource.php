@@ -60,15 +60,23 @@ class ConversationMemberResource extends JsonResource
                     $renderedLastSeen = $lastSeen->toIso8601String();
                 }
 
+                $badge = $this->user->is_house_account ? 'none' : ($this->user->badge ?? 'none');
+
                 return [
                     'id' => $this->user->id,
                     'name' => $this->user->display_name ?: $this->user->name,
                     'handle' => $this->user->handle,
                     'username' => $this->user->username ?? $this->user->handle,
                     'avatar_url' => $this->user->avatar_url ?? $this->user->avatar,
-                    'is_verified' => (bool) $this->user->is_verified,
-                    'certified' => (bool) ($this->user->is_certified ?? false),
-                    'is_certified' => (bool) ($this->user->is_certified ?? false),
+                    'badge' => $badge,
+                    'is_official' => $badge === 'official',
+                    'is_house_account' => (bool) ($this->user->is_house_account ?? false),
+                    'isHouseAccount' => (bool) ($this->user->is_house_account ?? false),
+                    'studio_label' => ($this->user->is_house_account ?? false) ? 'Studio BANGO' : null,
+                    'studioLabel' => ($this->user->is_house_account ?? false) ? 'Studio BANGO' : null,
+                    'is_verified' => (bool) ($this->user->is_verified && ! $this->user->is_house_account && $badge !== 'official'),
+                    'certified' => (bool) (($this->user->is_certified ?? false) && ! $this->user->is_house_account),
+                    'is_certified' => (bool) (($this->user->is_certified ?? false) && ! $this->user->is_house_account),
                     'account_type' => $this->user->account_type?->value ?? 'personal',
                     'is_online' => $isOnline,
                     'last_seen_at' => $renderedLastSeen,

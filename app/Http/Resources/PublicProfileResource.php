@@ -14,7 +14,7 @@ class PublicProfileResource extends JsonResource
         $currentUser = $request->user();
 
         $badges = [];
-        $badge = $this->badge ?? 'none';
+        $badge = $this->is_house_account ? 'none' : ($this->badge ?? 'none');
         if ($badge === 'landlord') {
             $badges = ['Bailleur'];
         } elseif ($badge === 'agent') {
@@ -23,6 +23,12 @@ class PublicProfileResource extends JsonResource
             $badges = ['Bailleur', 'Agent'];
         } elseif ($badge === 'page') {
             $badges = ['Page'];
+        } elseif ($badge === 'official') {
+            $badges = ['Officiel'];
+        }
+
+        if ($this->is_house_account) {
+            $badges[] = 'Studio BANGO';
         }
 
         $tones = ['warm', 'sand', 'deep'];
@@ -65,9 +71,15 @@ class PublicProfileResource extends JsonResource
             'website' => $this->website,
             'badge' => $badge,
             'badges' => $badges,
-            'verified' => (bool) ($this->badge && $this->badge !== 'none' && ! $this->verification_lapsed),
-            'certified' => (bool) ($this->is_certified ?? false),
-            'is_certified' => (bool) ($this->is_certified ?? false),
+            'verified' => (bool) ($badge && ! in_array($badge, ['none', 'official'], true) && ! $this->verification_lapsed && ! $this->is_house_account),
+            'is_official' => $badge === 'official',
+            'isOfficial' => $badge === 'official',
+            'is_house_account' => (bool) ($this->is_house_account ?? false),
+            'isHouseAccount' => (bool) ($this->is_house_account ?? false),
+            'studio_label' => $this->is_house_account ? 'Studio BANGO' : null,
+            'studioLabel' => $this->is_house_account ? 'Studio BANGO' : null,
+            'certified' => (bool) (($this->is_certified ?? false) && ! $this->is_house_account),
+            'is_certified' => (bool) (($this->is_certified ?? false) && ! $this->is_house_account),
             'verificationLapsed' => (bool) ($this->verification_lapsed ?? false),
             'private' => (bool) ($this->is_private ?? false),
             'tone' => $tone,

@@ -13,6 +13,8 @@ use App\Models\User;
 use Database\Seeders\ReviewerAccountSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\TestCase;
 
@@ -54,6 +56,12 @@ class ReviewerAndAssistantAndSeriesTest extends TestCase
 
     public function test_reviewer_account_seeder_creates_valid_demo_account(): void
     {
+        config(['services.reviewer.password' => '']);
+        expect(fn () => (new ReviewerAccountSeeder)->run())->toThrow(\RuntimeException::class);
+
+        $dynamicSecret = Str::random(24).'9!';
+        config(['services.reviewer.password' => $dynamicSecret]);
+
         $seeder = new ReviewerAccountSeeder;
         $seeder->run();
 
@@ -62,7 +70,7 @@ class ReviewerAndAssistantAndSeriesTest extends TestCase
         expect($reviewer->birth_date)->not->toBeNull();
         expect($reviewer->terms_accepted_at)->not->toBeNull();
         expect($reviewer->onboarding_completed_at)->not->toBeNull();
-        expect($reviewer->is_verified)->toBeTrue();
+        expect(Hash::check($dynamicSecret, $reviewer->password))->toBeTrue();
 
         // Vérifier les réels
         $reels = Reel::where('user_id', $reviewer->id)->get();

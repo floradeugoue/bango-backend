@@ -3,11 +3,12 @@
 namespace App\Notifications\Auth;
 
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Carbon;
 
-class AccountDeletionRequestedNotification extends Notification
+class AccountDeletionRequestedNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 

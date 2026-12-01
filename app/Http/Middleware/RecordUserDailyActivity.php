@@ -22,7 +22,7 @@ class RecordUserDailyActivity
         $response = $next($request);
 
         $user = $request->user();
-        if ($user && ! empty($user->id)) {
+        if ($user && ! empty($user->id) && ! $user->is_house_account && ! $user->is_system) {
             $today = Carbon::now('UTC')->toDateString();
             $cacheKey = "user_daily_activity:{$user->id}:{$today}";
 
