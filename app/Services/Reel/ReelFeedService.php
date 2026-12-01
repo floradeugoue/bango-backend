@@ -139,6 +139,20 @@ class ReelFeedService
             }
         }
 
+        // Si le créateur est bloqué/suspendu/supprimé ou privé (non suivi), le Reel est inaccessible
+        if ($reel->user) {
+            if (in_array($reel->user->status, ['blocked', 'suspended', 'deleted'], true)) {
+                return null;
+            }
+
+            if ($reel->user->is_private) {
+                $isOwner = $user && (int) $user->id === (int) $reel->user_id;
+                if (! $isOwner && (! $user || ! $user->canViewContentOf($reel->user))) {
+                    return null;
+                }
+            }
+        }
+
         // Si l'utilisateur a bloqué le créateur ou est bloqué par lui, le Reel est inaccessible
         if ($user && $reel->user_id !== $user->id) {
             $isBlocked = $user->blockedUsers()->where('blocked_id', $reel->user_id)->exists()

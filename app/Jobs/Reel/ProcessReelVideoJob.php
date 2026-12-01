@@ -128,9 +128,9 @@ class ProcessReelVideoJob implements ShouldQueue
                 $this->reel->save();
             });
 
-            // Déclenchement de la version marquée pour téléchargement externe et partage (Point 1)
+            // Déclenchement de la version marquée pour téléchargement externe et partage (file ffmpeg)
             try {
-                GenerateBrandedReelVideoJob::dispatch($this->reel);
+                GenerateBrandedReelVideoJob::dispatch($this->reel)->onQueue('ffmpeg');
             } catch (\Throwable $e) {
                 Log::warning("ProcessReelVideoJob: Échec dispatch GenerateBrandedReelVideoJob reel {$this->reel->id}: ".$e->getMessage());
             }

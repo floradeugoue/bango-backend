@@ -71,7 +71,7 @@ class AdminWaitlistController extends Controller
                 'Origine / Source',
                 'Langue',
                 'Date d\'inscription',
-            ], ';');
+            ], ';', '"', '');
 
             WaitlistEntry::query()
                 ->with('user:id,name,email')
@@ -88,7 +88,7 @@ class AdminWaitlistController extends Controller
                             $entry->source,
                             $entry->locale,
                             $entry->created_at?->toDateTimeString(),
-                        ], ';');
+                        ], ';', '"', '');
                     }
                 });
 

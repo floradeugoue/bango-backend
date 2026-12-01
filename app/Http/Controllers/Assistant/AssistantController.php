@@ -33,18 +33,27 @@ class AssistantController extends Controller
             metadata: ['is_assistant' => true, 'channel' => 'system_assistant']
         );
 
-        // Si la conversation est neuve et n'a pas encore de messages, créer le message d'accueil initial
+        // Si la conversation est neuve et n'a pas encore de messages, créer le message d'accueil initial (tutoiement, FR/EN selon locale)
         if ($conversation->messages()->count() === 0) {
-            $displayName = $user->display_name ?: ($user->name ?: '');
-            $greeting = $displayName ? "Bonjour {$displayName} ! " : 'Bonjour ! ';
+            $displayName = trim((string) ($user->display_name ?: ($user->name ?: '')));
+            $locale = strtolower((string) ($user->locale ?? 'fr'));
+
+            if (str_starts_with($locale, 'en')) {
+                $greeting = $displayName !== '' ? "Hi {$displayName}! " : 'Hi! ';
+                $body = "{$greeting}I'm the BANGO Assistant. I'm here to help you find your way around the app, answer your questions, and show you its features.";
+            } else {
+                $greeting = $displayName !== '' ? "Salut {$displayName} ! " : 'Salut ! ';
+                $body = "{$greeting}Je suis l'Assistant BANGO. Je suis là pour t'aider à naviguer dans l'appli, répondre à tes questions et te faire découvrir ses fonctionnalités.";
+            }
 
             $conversation->messages()->create([
                 'sender_id' => $assistant->id,
-                'body' => "{$greeting}Je suis l'Assistant officiel BANGO. Je suis là pour vous accompagner dans votre navigation, répondre à vos questions et vous faire découvrir les meilleures fonctionnalités de l'application !",
+                'body' => $body,
                 'type' => MessageType::Text,
                 'metadata' => [
                     'automated' => true,
                     'system_assistant' => true,
+                    'locale' => str_starts_with($locale, 'en') ? 'en' : 'fr',
                 ],
             ]);
             $conversation->touch();

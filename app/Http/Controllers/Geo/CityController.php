@@ -30,15 +30,19 @@ class CityController extends Controller
 
         if ($request->filled('q')) {
             $search = trim((string) $request->query('q'));
-            $lowered = mb_strtolower($search);
+            $lowered = mb_strtolower($search, 'UTF-8');
             $query->where(function ($sub) use ($lowered) {
                 $sub->whereRaw('LOWER(name) LIKE ?', ["{$lowered}%"])
                     ->orWhereRaw('LOWER(name) LIKE ?', ["%{$lowered}%"])
                     ->orWhereRaw('LOWER(slug) LIKE ?', ["%{$lowered}%"]);
             });
 
-            // Les 20 premières par population décroissante (Point 2)
-            $query->orderByRaw('CASE WHEN population IS NOT NULL THEN population ELSE 0 END DESC')
+            // Tri : nom exact d'abord, puis nom commençant par q, puis population décroissante, puis nom
+            $query->orderByRaw(
+                'CASE WHEN LOWER(name) = ? THEN 0 WHEN LOWER(name) LIKE ? THEN 1 ELSE 2 END ASC',
+                [$lowered, "{$lowered}%"]
+            )
+                ->orderByRaw('CASE WHEN population IS NOT NULL THEN population ELSE 0 END DESC')
                 ->orderBy('name')
                 ->limit((int) $request->query('limit', 20));
 

@@ -3,9 +3,10 @@
 namespace App\Services\Reel;
 
 use App\Enums\Reel\ReelStatus;
+use App\Jobs\Reel\GenerateBrandedReelVideoJob;
 use App\Models\Reel\Reel;
+use App\Models\User;
 use App\Services\Media\MediaStorageService;
-use App\Services\Media\VideoTranscodingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
@@ -16,20 +17,36 @@ class ReelBrandingService
 {
     public function __construct(
         protected MediaStorageService $mediaStorage,
-        protected VideoTranscodingService $transcoder
+        protected ReelFeedService $feedService
     ) {}
 
     /**
-     * Génère la version marquée d'un Reel pour téléchargement/partage externe.
-     * Porte le logo/mention BANGO + @créateur (changeant de coin à mi-vidéo) et écran de fin 2-3 s.
+     * Génère la version marquée d'un Reel via le script marquer.sh (animation « Éclat »).
+     * En cas d'échec (script absent, ffmpeg en erreur, code de sortie non nul ou fichier vide) :
+     * marque branded_status = 'failed' et ne copie jamais la vidéo d'origine sans marque.
      */
     public function generateBrandedVideo(Reel $reel): ?string
     {
         $reel->refresh();
+        $reel->loadMissing('user');
 
         $sourceVideoUrl = $reel->video_url ?? $reel->original_video_url;
         if (empty($sourceVideoUrl)) {
-            $reel->update(['branded_status' => 'failed']);
+            $reel->update([
+                'branded_status' => 'failed',
+                'branded_video_url' => null,
+            ]);
+
+            return null;
+        }
+
+        $scriptPath = $this->resolveBrandingScriptPath();
+        if (! $scriptPath || ! is_file($scriptPath)) {
+            Log::error("ReelBrandingService: Script marquer.sh introuvable pour le Reel {$reel->id}.");
+            $reel->update([
+                'branded_status' => 'failed',
+                'branded_video_url' => null,
+            ]);
 
             return null;
         }
@@ -52,59 +69,51 @@ class ReelBrandingService
         $relativeBrandedPath = "reels/branded/{$reel->id}/branded.mp4";
         $absoluteBrandedPath = $isLocalDisk ? $diskInstance->path($relativeBrandedPath) : "{$tempLocalDir}/branded.mp4";
 
+        $outputDir = dirname($absoluteBrandedPath);
+        if (! is_dir($outputDir)) {
+            @mkdir($outputDir, 0755, true);
+        }
+
         try {
             $localSourceFile = $this->resolveLocalInputFile($sourceVideoUrl, $disk, $tempLocalDir);
+            if (! $localSourceFile || ! is_file($localSourceFile)) {
+                Log::error("ReelBrandingService: Fichier source introuvable pour le Reel {$reel->id}.");
+                $reel->update([
+                    'branded_status' => 'failed',
+                    'branded_video_url' => null,
+                ]);
 
-            $authorHandle = '@'.($reel->user?->handle ?? 'bango');
-            $duration = (float) ($reel->duration ?: 15);
-            $midDuration = round($duration / 2, 2);
-
-            $hasFfmpeg = $this->transcoder->isFfmpegAvailable();
-            $brandedSuccessfully = false;
-
-            if ($hasFfmpeg && $localSourceFile && file_exists($localSourceFile)) {
-                // Construction du filtre filigrane avec changement de coin à mi-durée
-                // Coin 1 (0 -> mid) : Haut-gauche (x=40:y=40)
-                // Coin 2 (mid -> fin) : Bas-droite (x=w-tw-40:y=h-th-60)
-                // Mention BANGO · @créateur
-                $watermarkText = escapeshellarg("BANGO  {$authorHandle}");
-                $drawtextFilter = sprintf(
-                    "drawtext=text=%s:fontcolor=white@0.85:fontsize=24:box=1:boxcolor=black@0.45:boxborderw=8:x='if(lt(t\,%s)\,40\,w-tw-40)':y='if(lt(t\,%s)\,40\,h-th-60)'",
-                    $watermarkText,
-                    $midDuration,
-                    $midDuration
-                );
-
-                $cmd = sprintf(
-                    'ffmpeg -y -i %s -vf %s -c:v libx264 -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart %s',
-                    escapeshellarg($localSourceFile),
-                    escapeshellarg($drawtextFilter),
-                    escapeshellarg($absoluteBrandedPath)
-                );
-
-                try {
-                    $process = Process::run($cmd);
-                    if ($process->successful() && file_exists($absoluteBrandedPath) && filesize($absoluteBrandedPath) > 0) {
-                        $brandedSuccessfully = true;
-                    } else {
-                        Log::warning("ReelBrandingService: Échec encodage FFmpeg branded reel {$reel->id}: ".$process->errorOutput());
-                    }
-                } catch (\Throwable $e) {
-                    Log::warning("ReelBrandingService: Exception FFmpeg branded reel {$reel->id}: ".$e->getMessage());
-                }
+                return null;
             }
 
-            // Fallback si FFmpeg échoue ou n'est pas disponible (environnement de test / local sans ffmpeg)
-            if (! $brandedSuccessfully) {
-                if ($localSourceFile && file_exists($localSourceFile)) {
-                    @copy($localSourceFile, $absoluteBrandedPath);
-                } else {
-                    @file_put_contents($absoluteBrandedPath, "BANGO branded reel {$reel->id} by {$authorHandle}");
+            $rawHandle = (string) ($reel->user?->handle ?? 'bango');
+            $cleanHandle = ltrim(trim($rawHandle), '@') ?: 'bango';
+            $locale = strtolower((string) ($reel->language ?: ($reel->user?->locale ?: 'fr')));
+            $locale = str_starts_with($locale, 'en') ? 'en' : 'fr';
+
+            $process = Process::timeout(240)->run([
+                'bash',
+                $scriptPath,
+                $localSourceFile,
+                $absoluteBrandedPath,
+                $cleanHandle,
+                $locale,
+            ]);
+
+            if (! $process->successful() || ! is_file($absoluteBrandedPath) || filesize($absoluteBrandedPath) <= 0) {
+                Log::error("ReelBrandingService: Échec marquer.sh pour le Reel {$reel->id} (exit={$process->exitCode()}): ".$process->errorOutput());
+                if (is_file($absoluteBrandedPath)) {
+                    @unlink($absoluteBrandedPath);
                 }
+                $reel->update([
+                    'branded_status' => 'failed',
+                    'branded_video_url' => null,
+                ]);
+
+                return null;
             }
 
-            // Si disque distant (R2), téléverser vers le stockage distant
-            if (! $isLocalDisk && file_exists($absoluteBrandedPath)) {
+            if (! $isLocalDisk) {
                 $fh = fopen($absoluteBrandedPath, 'r');
                 $diskInstance->put($relativeBrandedPath, $fh);
                 if (is_resource($fh)) {
@@ -121,8 +130,11 @@ class ReelBrandingService
 
             return $relativeBrandedPath;
         } catch (\Throwable $e) {
-            Log::error("ReelBrandingService: Erreur lors de la génération de la version marquée du Reel {$reel->id}: ".$e->getMessage());
-            $reel->update(['branded_status' => 'failed']);
+            Log::error("ReelBrandingService: Exception lors du marquage du Reel {$reel->id}: ".$e->getMessage());
+            $reel->update([
+                'branded_status' => 'failed',
+                'branded_video_url' => null,
+            ]);
 
             return null;
         } finally {
@@ -142,21 +154,29 @@ class ReelBrandingService
 
     /**
      * Traite et répond à la requête GET /api/reels/{id}/branded.
-     * 200 si prêt, 202 si en fabrication, 404 si téléchargement interdit par le créateur.
+     * Applique les mêmes droits que GET /api/reels/{id} (visibilité, blocages, modération, suppression).
+     * 200 si prêt, 202 si en fabrication, 404 si inaccessible/interdit, 503 si branding_failed.
      */
-    public function serveBrandedVideo(string $id): JsonResponse
+    public function serveBrandedVideo(string $id, ?User $viewer = null): JsonResponse
     {
-        $reel = Reel::with('user')->find($id);
-
-        if (! $reel) {
+        if (! Str::isUuid($id)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Reel introuvable.',
             ], 404);
         }
 
+        // Même contrôle de visibilité, compte privé, blocages, modération et suppression que GET /api/reels/{id}
+        $reel = $this->feedService->getReel($id, $viewer);
+
+        if (! $reel) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Reel introuvable ou indisponible.',
+            ], 404);
+        }
+
         // 1. Contrôle de l'autorisation de téléchargement
-        // - Réglage individuel du Reel (allow_download)
         if ($reel->allow_download === false) {
             return response()->json([
                 'success' => false,
@@ -164,7 +184,6 @@ class ReelBrandingService
             ], 404);
         }
 
-        // - Réglage global de confidentialité du créateur (allow_downloads)
         if ($reel->user && ! $reel->user->allowsVideoDownloads()) {
             return response()->json([
                 'success' => false,
@@ -172,7 +191,14 @@ class ReelBrandingService
             ], 404);
         }
 
-        // 2. Si la version marquée est déjà prête
+        // 2. En cas d'échec de fabrication : 503 { "kind": "branding_failed" }
+        if ($reel->branded_status === 'failed') {
+            return response()->json([
+                'kind' => 'branding_failed',
+            ], 503);
+        }
+
+        // 3. Si la version marquée est déjà prête
         if (in_array($reel->branded_status, ['ready', 'completed'], true) && ! empty($reel->branded_video_url)) {
             $url = $this->mediaStorage->getUrl($reel->branded_video_url);
 
@@ -182,21 +208,43 @@ class ReelBrandingService
             ], 200);
         }
 
-        // 3. Si la fabrication n'a pas encore été déclenchée et que le Reel est prêt
+        // 4. Fabrication en file d'attente (ShouldQueue) uniquement, jamais dans la requête
         if ($reel->status === ReelStatus::Ready && $reel->branded_status !== 'processing') {
-            dispatch(function () use ($reel) {
-                $this->generateBrandedVideo($reel);
-            })->afterResponse();
+            $reel->update(['branded_status' => 'processing']);
+            GenerateBrandedReelVideoJob::dispatch($reel)->onQueue('ffmpeg');
         }
 
-        // 4. Réponse 202 pendant la fabrication
         return response()->json([
             'ready' => false,
         ], 202);
     }
 
     /**
-     * Résout un fichier vidéo source local pour FFmpeg.
+     * Résout le chemin du script marquer.sh (configuration ou emplacements standards).
+     */
+    protected function resolveBrandingScriptPath(): ?string
+    {
+        $configured = config('media.branding_script_path');
+        if (is_string($configured) && $configured !== '' && is_file($configured)) {
+            return $configured;
+        }
+
+        $candidates = [
+            base_path('docs/marque-video/marquer.sh'),
+            base_path('scripts/marque-video/marquer.sh'),
+        ];
+
+        foreach ($candidates as $path) {
+            if (is_file($path)) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Résout un fichier vidéo source local pour marquer.sh.
      */
     protected function resolveLocalInputFile(string $urlOrPath, string $disk, string $tempDir): ?string
     {
@@ -204,7 +252,7 @@ class ReelBrandingService
         $cleanPath = $urlOrPath;
         $cleanPath = preg_replace('#^https?://[^/]+/#', '', $cleanPath);
         $cleanPath = preg_replace('#^/?storage/#', '', $cleanPath);
-        $cleanPath = ltrim($cleanPath, '/');
+        $cleanPath = ltrim((string) $cleanPath, '/');
 
         try {
             if ($diskInstance->exists($cleanPath)) {
@@ -230,7 +278,7 @@ class ReelBrandingService
             Log::debug("ReelBrandingService: Exception résolution fichier: {$e->getMessage()}");
         }
 
-        if (file_exists($urlOrPath)) {
+        if (is_file($urlOrPath)) {
             return $urlOrPath;
         }
 

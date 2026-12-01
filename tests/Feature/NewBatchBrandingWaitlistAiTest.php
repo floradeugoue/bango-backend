@@ -6,6 +6,7 @@ use App\Models\Reel\Reel;
 use App\Models\Square\Post;
 use App\Models\Support\WaitlistEntry;
 use App\Models\User;
+use App\Services\Reel\ReelBrandingService;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\SubscriptionCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -105,6 +106,48 @@ test('branded video: retourne 200 quand pret, 202 quand en cours et 404 si telec
 
     $resCreatorBlocked = $this->getJson("/api/reels/{$creatorBlockedReel->id}/branded");
     $resCreatorBlocked->assertNotFound();
+
+    // Cas 5 : échec de marquage -> 503 { "kind": "branding_failed" } (jamais ready)
+    $failedReel = Reel::factory()->create([
+        'user_id' => $creator->id,
+        'status' => ReelStatus::Ready->value,
+        'allow_download' => true,
+        'branded_video_url' => null,
+        'branded_status' => 'failed',
+    ]);
+
+    $this->getJson("/api/reels/{$failedReel->id}/branded")
+        ->assertStatus(503)
+        ->assertJson(['kind' => 'branding_failed']);
+
+    // Cas 6 : créateur privé non suivi -> 404 (ne fuit jamais une vidéo privée)
+    $privateCreator = User::factory()->create([
+        'is_private' => true,
+        'allow_downloads' => true,
+    ]);
+    $privateReel = Reel::factory()->create([
+        'user_id' => $privateCreator->id,
+        'status' => ReelStatus::Ready->value,
+        'allow_download' => true,
+        'branded_video_url' => 'https://storage.bangoapp.com/reels/branded/private.mp4',
+        'branded_status' => 'ready',
+    ]);
+
+    $this->getJson("/api/reels/{$privateReel->id}/branded")->assertNotFound();
+
+    // Cas 7 : si marquer.sh est absent, generateBrandedVideo passe à failed (jamais ready)
+    $unbrandedReel = Reel::factory()->create([
+        'user_id' => $creator->id,
+        'status' => ReelStatus::Ready->value,
+        'video_url' => 'reels/videos/nonexistent.mp4',
+        'allow_download' => true,
+        'branded_status' => 'pending',
+    ]);
+    config(['media.branding_script_path' => '/nonexistent/marquer.sh']);
+    app(ReelBrandingService::class)->generateBrandedVideo($unbrandedReel);
+    $unbrandedReel->refresh();
+    expect($unbrandedReel->branded_status)->toBe('failed');
+    expect($unbrandedReel->branded_video_url)->toBeNull();
 });
 
 test('waitlist: app authentifiee permet de sinscrire et lister les topics', function (): void {
