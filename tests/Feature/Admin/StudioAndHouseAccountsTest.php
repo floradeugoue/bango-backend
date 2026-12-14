@@ -91,7 +91,7 @@ test('studio: création et modification de personnage compte maison, mention Stu
     expect($account->is_house_account)->toBeTrue();
     expect($account->is_verified)->toBeFalse();
     expect($account->phone)->toBeNull();
-    expect($account->avatar_url)->toContain('dicebear.com');
+    expect($account->avatar_url)->toBeNull();
 
     // Le profil public expose « Studio BANGO » et aucune pastille vérifiée
     $pubRes = $this->getJson("/api/profiles/{$account->handle}");

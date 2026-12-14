@@ -18,6 +18,15 @@ class SeriesResource extends JsonResource
     {
         $creator = $this->creator;
         $page = $this->page;
+        $posterUrl = $this->poster_url ?: $this->cover_url;
+
+        if ($this->resource->relationLoaded('reels')) {
+            $aiGenerated = $this->reels->contains(fn ($reel) => (bool) $reel->ai_generated);
+        } elseif (isset($this->has_ai_generated_episode)) {
+            $aiGenerated = (bool) $this->has_ai_generated_episode;
+        } else {
+            $aiGenerated = $this->reels()->where('ai_generated', true)->exists();
+        }
 
         return [
             'id' => (int) $this->id,
@@ -25,8 +34,13 @@ class SeriesResource extends JsonResource
             'title' => $this->title,
             'slug' => $this->slug,
             'description' => $this->description,
-            'cover_url' => $this->cover_url,
-            'coverUrl' => $this->cover_url,
+            'genre' => $this->genre,
+            'ai_generated' => $aiGenerated,
+            'aiGenerated' => $aiGenerated,
+            'cover_url' => $posterUrl,
+            'coverUrl' => $posterUrl,
+            'poster_url' => $posterUrl,
+            'posterUrl' => $posterUrl,
             'episodes_count' => (int) ($this->episodes_count ?: $this->reels()->count()),
             'episodesCount' => (int) ($this->episodes_count ?: $this->reels()->count()),
             'is_active' => (bool) $this->is_active,

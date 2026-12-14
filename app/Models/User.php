@@ -327,15 +327,18 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public static function roleRequiresTwoFactor(?string $roleSlug): bool
     {
-        return in_array(strtolower((string) $roleSlug), self::MANDATORY_2FA_ROLES, true);
+        // Décision produit (05/11 confirmée le 03/12) : la 2FA est facultative pour tous les rôles
+        // et s'active librement dans Paramètres › Sécurité.
+        return false;
     }
 
     /**
-     * Indique si cet opérateur occupe un rôle sensible exigeant obligatoirement le TOTP.
+     * Indique si cet opérateur occupe un rôle exigeant obligatoirement le TOTP.
+     * Toujours faux : la 2FA est optionnelle pour tous les rôles de la console.
      */
     public function requiresMandatoryTwoFactor(): bool
     {
-        return self::roleRequiresTwoFactor($this->role?->slug);
+        return false;
     }
 
     /**

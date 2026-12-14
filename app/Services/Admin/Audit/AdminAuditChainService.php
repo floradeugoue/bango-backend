@@ -254,7 +254,7 @@ class AdminAuditChainService
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF)); // BOM UTF-8
 
             // En-tête de scellement
-            fputcsv($handle, ['# BANGO CRYPTOGRAPHIC AUDIT EXPORT', 'SEAL_SHA256: '.$sealHash]);
+            fputcsv($handle, ['# BANGO CRYPTOGRAPHIC AUDIT EXPORT', 'SEAL_SHA256: '.$sealHash], escape: '');
             fputcsv($handle, [
                 'ID',
                 'Horodatage (ISO8601)',
@@ -267,7 +267,7 @@ class AdminAuditChainService
                 'Adresse IP',
                 'Empreinte Précédente (prev_hash)',
                 'Empreinte Scellée (hash)',
-            ]);
+            ], escape: '');
 
             $query->chunk(500, function ($logs) use ($handle) {
                 foreach ($logs as $log) {
@@ -283,7 +283,7 @@ class AdminAuditChainService
                         $this->sanitizeCsvField($log->ip_address ?? ''),
                         $this->sanitizeCsvField($log->prev_hash ?? ''),
                         $this->sanitizeCsvField($log->hash ?? ''),
-                    ]);
+                    ], escape: '');
                 }
             });
 

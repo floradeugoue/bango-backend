@@ -842,7 +842,7 @@ class AdminFinanceService
                 'Devise',
                 'Statut',
                 'Date Confirmation',
-            ], ';');
+            ], ';', '"', '');
 
             $query->chunk(250, function ($transactions) use ($output) {
                 foreach ($transactions as $t) {
@@ -864,7 +864,7 @@ class AdminFinanceService
                         $t->confirmed_at ? $t->confirmed_at->format('Y-m-d H:i') : '',
                     ];
 
-                    fputcsv($output, $row, ';');
+                    fputcsv($output, $row, ';', '"', '');
                 }
             });
 

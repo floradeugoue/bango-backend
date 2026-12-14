@@ -125,6 +125,7 @@ use App\Http\Controllers\Subscription\CatalogController;
 use App\Http\Controllers\Subscription\SubscriptionController;
 use App\Http\Controllers\Subscription\SubscriptionRenewalController;
 use App\Http\Controllers\Support\AppFeedbackController;
+use App\Http\Controllers\Support\ContactRequestController;
 use App\Http\Controllers\Support\HelpArticleController;
 use App\Http\Controllers\Support\HelpArticleFeedbackController;
 use App\Http\Controllers\Support\ModerationAppealController;
@@ -285,16 +286,15 @@ Route::get('/sounds', [SoundController::class, 'index'])->name('api.sounds.index
 Route::get('/sounds/{id}', [SoundController::class, 'show'])->name('api.sounds.show');
 Route::get('/sounds/{id}/reels', [SoundController::class, 'reels'])->name('api.sounds.reels');
 
-// Liste d'attente publique du site web bangoapp.com (Point 3, sans jeton, rate-limited)
+// Liste d'attente publique du site web bangoapp.com (sans jeton, rate-limited, CORS via config/cors.php)
 Route::post('/waitlist/public', [WaitlistController::class, 'storePublic'])
     ->middleware('throttle:30,1')
     ->name('api.waitlist.public');
-Route::options('/waitlist/public', function () {
-    return response('', 204)
-        ->header('Access-Control-Allow-Origin', 'https://bangoapp.com')
-        ->header('Access-Control-Allow-Methods', 'POST, OPTIONS')
-        ->header('Access-Control-Allow-Headers', 'Content-Type, X-Requested-With');
-});
+
+// Formulaire public « Être recontacté » du site web bangoapp.com (propriétaires, agents, artistes)
+Route::post('/contact-requests/public', [ContactRequestController::class, 'storePublic'])
+    ->middleware('throttle:30,1')
+    ->name('api.contact-requests.public');
 
 // --------------------------------------------------------------------------
 // AGENTS — ANNUAIRE PUBLIC & RECHERCHE (AG-06)

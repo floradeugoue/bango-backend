@@ -130,7 +130,7 @@ class AdminListingExportService
             fwrite($output, "\xEF\xBB\xBF");
 
             // 2. Écriture des en-têtes
-            fputcsv($output, array_values(self::ALLOWED_COLUMNS), ';');
+            fputcsv($output, array_values(self::ALLOWED_COLUMNS), ';', '"', '');
 
             // 3. Écriture par chunk pour préserver la mémoire
             $query->chunk(250, function ($listings) use ($output) {
@@ -156,7 +156,7 @@ class AdminListingExportService
                         $l->created_at ? $l->created_at->format('Y-m-d H:i') : '',
                     ];
 
-                    fputcsv($output, $row, ';');
+                    fputcsv($output, $row, ';', '"', '');
                 }
             });
 

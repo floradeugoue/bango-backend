@@ -510,9 +510,9 @@ class AdminStrategicStatsService
             $handle = fopen('php://output', 'w');
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF)); // BOM UTF-8
 
-            fputcsv($handle, ['# BANGO STATISTICAL EXPORT', strtoupper($domain)]);
-            fputcsv($handle, ['# PÉRIODE', $from->toDateString(), 'AU', $to->toDateString()]);
-            fputcsv($handle, ['Métrique / Indicateur', 'Valeur', 'Précision / Devise']);
+            fputcsv($handle, ['# BANGO STATISTICAL EXPORT', strtoupper($domain)], escape: '');
+            fputcsv($handle, ['# PÉRIODE', $from->toDateString(), 'AU', $to->toDateString()], escape: '');
+            fputcsv($handle, ['Métrique / Indicateur', 'Valeur', 'Précision / Devise'], escape: '');
 
             $data = match ($domain) {
                 'overview' => $this->getOverviewStats($from, $to),
@@ -548,7 +548,7 @@ class AdminStrategicStatsService
                     $this->sanitizeCsvField($label),
                     $this->sanitizeCsvField((string) $value),
                     '',
-                ]);
+                ], escape: '');
             }
         }
     }

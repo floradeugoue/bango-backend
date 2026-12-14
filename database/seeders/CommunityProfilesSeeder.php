@@ -55,11 +55,12 @@ class CommunityProfilesSeeder extends Seeder
                 ?? Neighbourhood::where('city_id', $cityModel?->id)->first();
 
             $handle = strtolower((string) $p['handle']);
-            $seed = urlencode($handle);
             $avatarUrl = $p['avatar_url'] ?? null;
-            if (empty($avatarUrl) || str_contains((string) $avatarUrl, 'unsplash.com')) {
-                $avatarUrl = "https://api.dicebear.com/9.x/adventurer/png?seed={$seed}&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf";
+            if (empty($avatarUrl) || str_contains((string) $avatarUrl, 'unsplash.com') || str_contains((string) $avatarUrl, 'dicebear.com')) {
+                $avatarUrl = null;
             }
+            $defaultPassword = (string) env('STUDIO_HOUSE_PASSWORD', '');
+            $hashedPassword = Hash::make($defaultPassword !== '' ? $defaultPassword : Str::random(64));
 
             $bio = trim((string) ($p['bio'] ?? ''));
             if ($bio === '') {
@@ -74,7 +75,7 @@ class CommunityProfilesSeeder extends Seeder
                     'name' => $p['name'],
                     'display_name' => $p['display_name'],
                     'email' => $p['email'],
-                    'password' => Hash::make(Str::random(64)),
+                    'password' => $hashedPassword,
                     'email_verified_at' => Carbon::now(),
                     'phone' => null,
                     'phone_verified_at' => null,

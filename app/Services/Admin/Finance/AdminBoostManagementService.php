@@ -459,7 +459,7 @@ class AdminBoostManagementService
                 'Clics',
                 'Portée',
                 'Date Création',
-            ], ';');
+            ], ';', '"', '');
 
             $query->chunk(250, function ($campaigns) use ($output) {
                 foreach ($campaigns as $c) {
@@ -490,7 +490,7 @@ class AdminBoostManagementService
                         $c->created_at ? $c->created_at->format('Y-m-d H:i') : '',
                     ];
 
-                    fputcsv($output, $row, ';');
+                    fputcsv($output, $row, ';', '"', '');
                 }
             });
 

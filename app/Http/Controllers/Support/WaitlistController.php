@@ -18,7 +18,9 @@ class WaitlistController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'topic' => ['required', 'string', 'in:immo,boost,badges,pages,payments,business,app'],
+            'topic' => ['required', 'string', 'in:immo,boost,badges,pages,payments,business,app,mon_projet'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'neighbourhood' => ['nullable', 'string', 'max:100'],
         ]);
 
         $user = $request->user();
@@ -40,6 +42,8 @@ class WaitlistController extends Controller
             'user_id' => $user->id,
             'contact' => $user->email ?: $user->phone,
             'topic' => $topic,
+            'city' => isset($validated['city']) && trim((string) $validated['city']) !== '' ? trim((string) $validated['city']) : null,
+            'neighbourhood' => isset($validated['neighbourhood']) && trim((string) $validated['neighbourhood']) !== '' ? trim((string) $validated['neighbourhood']) : null,
             'source' => 'app',
             'locale' => $user->locale ?? 'fr',
             'consent' => true,
@@ -83,7 +87,9 @@ class WaitlistController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'contact' => ['required', 'string', 'max:255'],
-            'topic' => ['required', 'string', 'in:immo,business,app,boost,badges,pages,payments'],
+            'topic' => ['required', 'string', 'in:immo,business,app,boost,badges,pages,payments,mon_projet'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'neighbourhood' => ['nullable', 'string', 'max:100'],
             'locale' => ['nullable', 'string', 'in:fr,en'],
             'consent' => ['required', 'boolean'],
         ]);
@@ -144,6 +150,8 @@ class WaitlistController extends Controller
                 'user_id' => null,
                 'contact' => $normalizedContact,
                 'topic' => $topic,
+                'city' => isset($validated['city']) && trim((string) $validated['city']) !== '' ? trim((string) $validated['city']) : null,
+                'neighbourhood' => isset($validated['neighbourhood']) && trim((string) $validated['neighbourhood']) !== '' ? trim((string) $validated['neighbourhood']) : null,
                 'source' => 'web',
                 'locale' => $locale,
                 'consent' => true,
@@ -152,16 +160,6 @@ class WaitlistController extends Controller
             ]);
         }
 
-        $response = response()->json($responsePayload, $statusCode);
-
-        // Autoriser explicitement le CORS pour https://bangoapp.com
-        $origin = $request->header('Origin');
-        if ($origin && (str_contains($origin, 'bangoapp.com') || $origin === 'http://localhost:3000')) {
-            $response->header('Access-Control-Allow-Origin', $origin);
-            $response->header('Access-Control-Allow-Methods', 'POST, OPTIONS');
-            $response->header('Access-Control-Allow-Headers', 'Content-Type, X-Requested-With');
-        }
-
-        return $response;
+        return response()->json($responsePayload, $statusCode);
     }
 }

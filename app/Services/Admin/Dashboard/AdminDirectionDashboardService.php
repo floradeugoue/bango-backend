@@ -95,28 +95,28 @@ class AdminDirectionDashboardService
             $handle = fopen('php://output', 'w');
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF)); // BOM UTF-8
 
-            fputcsv($handle, ['# BANGO DIRECTION DASHBOARD EXPORT']);
-            fputcsv($handle, ['Généré le', $dashboardData['generated_at']]);
-            fputcsv($handle, ['Opérateur', $dashboardData['operator']['name'], $dashboardData['operator']['email']]);
-            fputcsv($handle, []);
-            fputcsv($handle, ['Section', 'Indicateur', 'Valeur']);
+            fputcsv($handle, ['# BANGO DIRECTION DASHBOARD EXPORT'], escape: '');
+            fputcsv($handle, ['Généré le', $dashboardData['generated_at']], escape: '');
+            fputcsv($handle, ['Opérateur', $dashboardData['operator']['name'], $dashboardData['operator']['email']], escape: '');
+            fputcsv($handle, [], escape: '');
+            fputcsv($handle, ['Section', 'Indicateur', 'Valeur'], escape: '');
 
             // Écriture aplatie des métriques du dashboard
             $financial = $dashboardData['kpis']['financial'];
-            fputcsv($handle, ['Finances', 'Chiffre d\'Affaires Brut', $financial['gross_revenue']]);
-            fputcsv($handle, ['Finances', 'Remboursements', $financial['refunds_amount']]);
-            fputcsv($handle, ['Finances', 'Frais Opérateurs', $financial['provider_fees']]);
-            fputcsv($handle, ['Finances', 'Chiffre d\'Affaires Net', $financial['net_revenue']]);
+            fputcsv($handle, ['Finances', 'Chiffre d\'Affaires Brut', $financial['gross_revenue']], escape: '');
+            fputcsv($handle, ['Finances', 'Remboursements', $financial['refunds_amount']], escape: '');
+            fputcsv($handle, ['Finances', 'Frais Opérateurs', $financial['provider_fees']], escape: '');
+            fputcsv($handle, ['Finances', 'Chiffre d\'Affaires Net', $financial['net_revenue']], escape: '');
 
             $comm = $dashboardData['kpis']['community'];
-            fputcsv($handle, ['Communauté', 'Nouveaux Utilisateurs (30j)', $comm['new_signups']]);
-            fputcsv($handle, ['Communauté', 'Total Comptes', $comm['total_accounts']]);
+            fputcsv($handle, ['Communauté', 'Nouveaux Utilisateurs (30j)', $comm['new_signups']], escape: '');
+            fputcsv($handle, ['Communauté', 'Total Comptes', $comm['total_accounts']], escape: '');
 
             $gov = $dashboardData['governance'];
-            fputcsv($handle, ['Gouvernance', 'Demandes en attente (4 yeux)', $gov['pending_double_approvals_count']]);
+            fputcsv($handle, ['Gouvernance', 'Demandes en attente (4 yeux)', $gov['pending_double_approvals_count']], escape: '');
 
             $chain = $dashboardData['system_health']['audit_chain_status'];
-            fputcsv($handle, ['Intégrité Audit', 'Chaîne Cryptographique Valide', $chain['is_valid'] ? 'OUI' : 'NON']);
+            fputcsv($handle, ['Intégrité Audit', 'Chaîne Cryptographique Valide', $chain['is_valid'] ? 'OUI' : 'NON'], escape: '');
 
             fclose($handle);
         }, 200, $headers);

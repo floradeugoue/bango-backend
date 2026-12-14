@@ -48,6 +48,7 @@ use App\Http\Controllers\Admin\Studio\AdminStudioController;
 use App\Http\Controllers\Admin\SubscriptionCatalogController;
 use App\Http\Controllers\Admin\SubscriptionManagementController;
 use App\Http\Controllers\Admin\Support\AdminAppFeedbackController;
+use App\Http\Controllers\Admin\Support\AdminContactRequestController;
 use App\Http\Controllers\Admin\Support\AdminSupportHelpCenterController;
 use App\Http\Controllers\Admin\Support\AdminSupportTemplateController;
 use App\Http\Controllers\Admin\Support\AdminSupportTicketOperationsController;
@@ -1538,6 +1539,10 @@ Route::middleware(['admin.session'])->group(function () {
     Route::get('/waitlist', [AdminWaitlistController::class, 'index'])->name('waitlist.index');
     Route::get('/waitlist/export', [AdminWaitlistController::class, 'export'])->name('waitlist.export');
 
+    // Demandes publiques « Être recontacté » (propriétaires, agents, artistes)
+    Route::get('/contact-requests', [AdminContactRequestController::class, 'index'])->name('contact-requests.index');
+    Route::get('/contact-requests/export', [AdminContactRequestController::class, 'export'])->name('contact-requests.export');
+
     // ------------------------------------------------------------------
     // SECTION 8 : STUDIO BANGO — COMPTES MAISON & PUBLICATIONS PROGRAMMÉES
     // ------------------------------------------------------------------
@@ -1551,6 +1556,16 @@ Route::middleware(['admin.session'])->group(function () {
         Route::match(['put', 'patch'], '/accounts/{id}', [AdminStudioController::class, 'updateAccount'])
             ->middleware('admin.permission:studio:manage')
             ->name('accounts.update');
+        Route::post('/accounts/{id}/password', [AdminStudioController::class, 'updateAccountPassword'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('accounts.password');
+        Route::delete('/accounts/{id}', [AdminStudioController::class, 'destroyAccount'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('accounts.destroy');
+
+        Route::post('/media', [AdminStudioController::class, 'uploadMedia'])
+            ->middleware('admin.permission:studio:manage')
+            ->name('media.upload');
 
         Route::get('/posts', [AdminStudioController::class, 'listPosts'])
             ->middleware('admin.permission:studio:view')

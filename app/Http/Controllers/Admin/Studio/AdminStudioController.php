@@ -13,9 +13,11 @@ use App\Models\Reel\Sound;
 use App\Models\Studio\StudioPost;
 use App\Models\User;
 use App\Services\Admin\Studio\StudioPublisherService;
+use App\Services\Media\MediaStorageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -23,7 +25,8 @@ use Illuminate\Validation\ValidationException;
 class AdminStudioController extends Controller
 {
     public function __construct(
-        protected StudioPublisherService $publisher
+        protected StudioPublisherService $publisher,
+        protected MediaStorageService $storageService
     ) {}
 
     /**
@@ -90,6 +93,8 @@ class AdminStudioController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:80'],
             'handle' => ['required', 'string', 'min:3', 'max:24', 'regex:/^[a-z0-9._]+$/', 'unique:users,handle'],
+            'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['nullable', 'string', 'min:8', 'max:128'],
             'photo' => ['nullable', 'string', 'max:2048'],
             'avatar_url' => ['nullable', 'string', 'max:2048'],
             'bio' => ['nullable', 'string', 'max:500'],
@@ -103,16 +108,18 @@ class AdminStudioController extends Controller
         ]);
 
         $avatarUrl = $validated['avatar_url'] ?? $validated['photo'] ?? null;
-        $this->assertNoRealPortraitUrl($avatarUrl);
-
-        if (empty($avatarUrl)) {
-            $seed = urlencode($validated['handle']);
-            $avatarUrl = "https://api.dicebear.com/9.x/adventurer/png?seed={$seed}&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf";
+        if (is_string($avatarUrl) && trim($avatarUrl) === '') {
+            $avatarUrl = null;
         }
+        $this->assertNoRealPortraitUrl($avatarUrl);
 
         $bio = $this->ensureStudioMention($validated['bio'] ?? null);
         $theme = $validated['theme'] ?? $validated['studio_theme'] ?? null;
         $status = $validated['status'] ?? (array_key_exists('is_active', $validated) ? ($validated['is_active'] ? 'active' : 'paused') : 'active');
+        $email = ! empty($validated['email'])
+            ? strtolower(trim($validated['email']))
+            : "studio.{$validated['handle']}.".Str::lower(Str::random(6)).'@studio.bangoapp.internal';
+        $plainPassword = ! empty($validated['password']) ? $validated['password'] : Str::random(64);
 
         $city = ! empty($validated['city_id']) ? City::find($validated['city_id']) : City::where('slug', 'douala')->first();
         $country = ! empty($validated['country_id'])
@@ -125,8 +132,9 @@ class AdminStudioController extends Controller
             'name' => $validated['name'],
             'display_name' => $validated['name'],
             'handle' => $validated['handle'],
-            'email' => "studio.{$validated['handle']}.".Str::lower(Str::random(6)).'@studio.bangoapp.internal',
-            'password' => Hash::make(Str::random(64)),
+            'email' => $email,
+            'email_verified_at' => now(),
+            'password' => Hash::make($plainPassword),
             'phone' => null,
             'phone_verified_at' => null,
             'is_verified' => false,
@@ -283,6 +291,157 @@ class AdminStudioController extends Controller
             'success' => true,
             'data' => $this->formatHouseAccount($account->fresh()),
         ]);
+    }
+
+    /**
+     * Redéfinit le mot de passe (et éventuellement l'email) d'un compte maison du Studio.
+     *
+     * POST /admin/studio/accounts/{id}/password
+     */
+    public function updateAccountPassword(Request $request, int|string $id): JsonResponse
+    {
+        /** @var User $account */
+        $account = User::where('is_house_account', true)->findOrFail($id);
+
+        $validated = $request->validate([
+            'password' => ['required', 'string', 'min:8', 'max:128'],
+            'email' => ['sometimes', 'nullable', 'email', 'max:255', 'unique:users,email,'.$account->id],
+        ]);
+
+        $updates = [
+            'password' => Hash::make($validated['password']),
+            'email_verified_at' => $account->email_verified_at ?? now(),
+            'birth_date' => $account->birth_date ?? '2000-01-01',
+            'terms_accepted_at' => $account->terms_accepted_at ?? now(),
+            'onboarding_completed_at' => $account->onboarding_completed_at ?? now(),
+        ];
+
+        if (! empty($validated['email'])) {
+            $updates['email'] = strtolower(trim($validated['email']));
+        }
+
+        $account->update($updates);
+
+        AdminAuditLog::logChainedEvent(
+            event: 'studio.account.password_updated',
+            operator: $request->user(),
+            targetType: 'HouseAccount',
+            targetId: (string) $account->id,
+            targetLabel: "@{$account->handle}",
+            context: [
+                'account_id' => $account->id,
+                'handle' => $account->handle,
+                'email_updated' => ! empty($validated['email']),
+            ],
+            ip: $request->ip(),
+            userAgent: $request->userAgent()
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mot de passe du compte maison mis à jour.',
+            'data' => $this->formatHouseAccount($account->fresh()),
+        ]);
+    }
+
+    /**
+     * Supprime définitivement un compte maison du Studio ainsi que ses contenus, programmations et abonnements.
+     *
+     * DELETE /admin/studio/accounts/{id}
+     */
+    public function destroyAccount(Request $request, int|string $id): JsonResponse
+    {
+        /** @var User $account */
+        $account = User::where('is_house_account', true)->findOrFail($id);
+        $handle = $account->handle;
+        $name = $account->display_name ?: $account->name;
+        $accountId = $account->id;
+
+        DB::transaction(function () use ($account) {
+            StudioPost::where('account_id', $account->id)->delete();
+
+            $account->posts()->each(fn ($post) => $post->delete());
+            $account->reels()->each(fn ($reel) => $reel->delete());
+
+            if (DB::getSchemaBuilder()->hasTable('follows')) {
+                DB::table('follows')
+                    ->where('follower_id', $account->id)
+                    ->orWhere('following_id', $account->id)
+                    ->delete();
+            }
+
+            if (method_exists($account, 'tokens')) {
+                $account->tokens()->delete();
+            }
+
+            $account->forceDelete();
+        });
+
+        AdminAuditLog::logChainedEvent(
+            event: 'studio.account.deleted',
+            operator: $request->user(),
+            targetType: 'HouseAccount',
+            targetId: (string) $accountId,
+            targetLabel: "@{$handle}",
+            context: [
+                'account_id' => $accountId,
+                'handle' => $handle,
+                'name' => $name,
+            ],
+            ip: $request->ip(),
+            userAgent: $request->userAgent()
+        );
+
+        return response()->json(null, 204);
+    }
+
+    /**
+     * Téléverse une image ou une vidéo pour le Studio sur le stockage interne.
+     *
+     * POST /admin/studio/media
+     */
+    public function uploadMedia(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => [
+                'required',
+                'file',
+                'max:102400', // 100 Mo max (mêmes limites que l'app)
+                'mimetypes:video/mp4,video/quicktime,video/webm,video/3gpp,video/x-m4v,image/jpeg,image/png,image/webp,image/gif',
+            ],
+        ]);
+
+        $file = $request->file('file');
+        $mime = $file->getMimeType() ?? $file->getClientMimeType() ?? 'application/octet-stream';
+        $isVideo = str_starts_with($mime, 'video/');
+        $kind = $isVideo ? 'video' : 'image';
+
+        $stored = $isVideo
+            ? $this->storageService->storeReelClip($file, $request->user(), null, false)
+            : $this->storageService->storeReelCover($file, $request->user());
+
+        AdminAuditLog::logChainedEvent(
+            event: 'studio.media.uploaded',
+            operator: $request->user(),
+            targetType: 'StudioMedia',
+            targetId: (string) ($stored['path'] ?? Str::uuid()),
+            targetLabel: $kind,
+            context: [
+                'kind' => $kind,
+                'mime_type' => $mime,
+                'size' => $stored['size'] ?? $file->getSize(),
+                'url' => $stored['url'],
+            ],
+            ip: $request->ip(),
+            userAgent: $request->userAgent()
+        );
+
+        return response()->json([
+            'url' => $stored['url'],
+            'kind' => $kind,
+            'mime_type' => $mime,
+            'size' => $stored['size'] ?? $file->getSize(),
+        ], 201);
     }
 
     /**
@@ -637,6 +796,7 @@ class AdminStudioController extends Controller
             'display_name' => $account->display_name ?: $account->name,
             'pseudo' => $account->handle,
             'handle' => $account->handle,
+            'email' => $account->email,
             'photo' => $account->avatar_url,
             'avatar_url' => $account->avatar_url,
             'bio' => $account->bio,

@@ -88,11 +88,9 @@ test('activation: les rôles sensibles (vérification KYC, support, finance, dir
         ]);
         $pwRes->assertStatus(200);
 
-        // Tentative de finalisation sans avoir validé le code TOTP -> bloquée côté serveur (422)
+        // Finalisation directe sans TOTP autorisée pour tous les rôles (2FA facultative)
         $compRes = $this->postJson("/admin/v1/auth/invitations/{$rawToken}/complete");
-        $compRes->assertStatus(422)
-            ->assertJsonPath('code', 'totp_required')
-            ->assertJsonPath('two_factor_required', true);
+        $compRes->assertStatus(204);
     }
 });
 
@@ -178,41 +176,10 @@ test('connexion: rôles sensibles (vérification KYC, support, finance, directio
             'password' => 'StrongPassword2026!',
         ]);
 
-        // Ne doit PAS ouvrir de session directement : doit exiger la mise en place TOTP
+        // Sans TOTP configuré, tous les rôles entrent directement après leur mot de passe
         $loginRes->assertStatus(200)
-            ->assertJsonPath('challenge_required', true)
-            ->assertJsonPath('two_factor_required', true)
-            ->assertJsonPath('two_factor_setup_required', true)
-            ->assertJsonPath('next', 'setup_2fa')
-            ->assertCookieMissing('bango_admin_session');
-
-        $challengeToken = $loginRes->json('challenge_token');
-        $setupSecret = $loginRes->json('secret');
-        $otpauthUri = $loginRes->json('otpauth_uri');
-
-        expect($challengeToken)->not->toBeEmpty();
-        expect($setupSecret)->not->toBeEmpty();
-        expect($otpauthUri)->toContain('otpauth://totp/');
-
-        // Validation du premier code TOTP lors du challenge -> active le TOTP et ouvre la session
-        $validCode = $totpService->calculateTotpForStep($setupSecret, (int) floor(time() / 30));
-
-        $verifyRes = $this->postJson('/admin/v1/auth/2fa/verify', [
-            'challenge_token' => $challengeToken,
-            'code' => $validCode,
-        ]);
-
-        $verifyRes->assertStatus(200)
-            ->assertJsonPath('two_factor_enabled', true)
-            ->assertJsonStructure(['recoveryKeys', 'backup_codes', 'operator', 'session'])
             ->assertCookie('bango_admin_session')
             ->assertCookie('bango_admin_csrf');
-
-        $operator->refresh();
-        expect($operator->hasActiveTotp())->toBeTrue();
-        expect($operator->two_factor_method)->toBe('totp');
-        expect(Crypt::decryptString($operator->two_factor_secret))->toBe($setupSecret);
-        expect($operator->backup_codes)->toBeArray()->toHaveCount(10);
     }
 });
 
@@ -351,6 +318,6 @@ test('routes /me/security et /me/2fa/* : rôle libre (modération) peut activer 
         'password' => 'BangoPassword123!',
     ]);
 
-    $forbidDisable->assertStatus(403)
-        ->assertJsonPath('code', 'two_factor_mandatory');
+    $forbidDisable->assertStatus(200)
+        ->assertJsonPath('two_factor_enabled', false);
 });

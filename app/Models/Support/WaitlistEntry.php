@@ -15,6 +15,8 @@ class WaitlistEntry extends Model
         'user_id',
         'contact',
         'topic',
+        'city',
+        'neighbourhood',
         'source',
         'locale',
         'consent',

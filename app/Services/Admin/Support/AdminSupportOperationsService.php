@@ -803,7 +803,7 @@ class AdminSupportOperationsService
                 'Date_Resolution',
                 'Categorie_Resolution',
                 'Resolut_Par',
-            ]);
+            ], escape: '');
 
             $query = SupportTicket::with(['user', 'assignedAgent', 'resolvedBy'])
                 ->orderByDesc('created_at');
@@ -832,7 +832,7 @@ class AdminSupportOperationsService
                         $ticket->resolved_at?->toIso8601String() ?? '',
                         $this->sanitizeCsvField($ticket->resolution_category ?? ''),
                         $this->sanitizeCsvField($ticket->resolvedBy?->name ?? ''),
-                    ]);
+                    ], escape: '');
                 }
             });
 

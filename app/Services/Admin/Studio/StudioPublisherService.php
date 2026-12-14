@@ -6,6 +6,7 @@ use App\Enums\Media\MediaProcessingStatus;
 use App\Enums\Reel\ReelStatus;
 use App\Enums\Square\PostAudience;
 use App\Enums\Square\PostMediaKind;
+use App\Jobs\Reel\ProcessReelVideoJob;
 use App\Models\Admin\AdminAuditLog;
 use App\Models\Reel\Reel;
 use App\Models\Reel\Series;
@@ -127,11 +128,13 @@ class StudioPublisherService
                     'video_url' => $videoUrl,
                     'thumbnail_url' => $firstMedia['thumbnail_url'] ?? $firstMedia['poster_url'] ?? null,
                     'duration' => (int) ($firstMedia['duration'] ?? 30),
-                    'status' => ReelStatus::Ready,
+                    'status' => ReelStatus::Processing,
                     'allow_download' => true,
                     'ai_generated' => (bool) $locked->ai_generated,
                     'published_at' => $now,
                 ]);
+
+                ProcessReelVideoJob::dispatch($reel)->afterCommit();
 
                 if ($locked->series_id) {
                     Series::find($locked->series_id)?->refreshEpisodesCount();

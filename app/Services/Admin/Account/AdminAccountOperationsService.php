@@ -1148,7 +1148,7 @@ class AdminAccountOperationsService
                 'Verifie_KYC',
                 'Certifie',
                 'Date_Inscription',
-            ]);
+            ], escape: '');
 
             $query = User::orderByDesc('created_at');
 
@@ -1172,7 +1172,7 @@ class AdminAccountOperationsService
                         $user->is_verified ? 'OUI' : 'NON',
                         $user->is_certified ? 'OUI' : 'NON',
                         $user->created_at?->toIso8601String() ?? '',
-                    ]);
+                    ], escape: '');
                 }
             });
 

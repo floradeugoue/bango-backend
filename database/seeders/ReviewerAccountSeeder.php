@@ -108,19 +108,19 @@ class ReviewerAccountSeeder extends Seeder
                 'studio_theme' => 'mode',
                 'is_verified' => false,
                 'bio' => 'Créatrice de mode & styliste urbaine à Douala. Passionnée par le wax moderne et l\'art africain ✨ · Studio BANGO',
-                'avatar_url' => 'https://api.dicebear.com/9.x/adventurer/png?seed=awa_diop&size=400&backgroundColor=ffd5dc',
+                'avatar_url' => null,
             ]
         );
 
-        // 4. ENTITÉ SÉRIE BANGO : « LA VOISINE »
+        // 4. ENTITÉ SÉRIE BANGO : « LA VOISINE » (désactivée en production tant que ce n'est pas une vraie série Bango)
         $series = Series::updateOrCreate(
             ['slug' => 'la-voisine'],
             [
                 'title' => 'La Voisine',
                 'description' => 'Comédie urbaine à Douala : les péripéties drôles et touchantes entre voisins de palier à Bonapriso.',
-                'cover_url' => 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+                'cover_url' => null,
                 'user_id' => $reviewer->id,
-                'is_active' => true,
+                'is_active' => false,
             ]
         );
 
