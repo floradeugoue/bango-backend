@@ -3,18 +3,25 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Jobs\Auth\SendWhatsAppOtpJob;
+use App\Http\Resources\UserResource;
 use App\Models\Auth\Role;
 use App\Models\User;
+use App\Services\Auth\SessionService;
+use App\Services\WhatsApp\WhatsAppCloudService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Laravel\Passport\Passport;
 
 class PhoneSignupController extends Controller
 {
+    public function __construct(
+        protected WhatsAppCloudService $whatsAppService
+    ) {}
+
     /**
      * Start the phone signup flow by verifying number uniqueness, applying rate limits,
      * generating an OTP challenge, and sending the verification code via WhatsApp Cloud API.
@@ -27,7 +34,6 @@ class PhoneSignupController extends Controller
         ]);
 
         $rawPhone = trim($validated['phone']);
-        // Normalize phone number to standard international format (+237...)
         $digits = preg_replace('/\D/', '', $rawPhone);
         if (empty($digits) || strlen($digits) < 8 || strlen($digits) > 16) {
             return response()->json([
@@ -76,13 +82,23 @@ class PhoneSignupController extends Controller
             ], 429);
         }
 
+        // 4. Générer le code à 6 chiffres et envoyer via WhatsApp Cloud API
+        $code = (string) random_int(100000, 999999);
+        $sent = $this->whatsAppService->sendOtp($normalizedPhone, $code);
+
+        // En cas d'échec d'envoi : 502 { "kind": "send_failed" } sans compter dans la limite
+        if (! $sent) {
+            return response()->json([
+                'kind' => 'send_failed',
+                'message' => 'Impossible d\'envoyer le code de vérification par WhatsApp. Réessaie dans quelques instants.',
+            ], 502);
+        }
+
         RateLimiter::hit($phoneRateKey, 3600);
         RateLimiter::hit($ipRateKey, 60);
 
-        // 4. Générer le code à 6 chiffres et le challenge unique
-        $code = (string) random_int(100000, 999999);
         $challenge = Str::random(40);
-        $ttlSeconds = 600; // 10 minutes
+        $ttlSeconds = 600;
 
         $challengeData = [
             'phone' => $normalizedPhone,
@@ -93,9 +109,6 @@ class PhoneSignupController extends Controller
 
         Cache::put('signup_challenge:'.$challenge, $challengeData, $ttlSeconds);
 
-        // 5. Envoi du code par WhatsApp Cloud API en file d'attente (ShouldQueue)
-        SendWhatsAppOtpJob::dispatch($normalizedPhone, $code);
-
         return response()->json([
             'challenge' => $challenge,
             'expires_in' => $ttlSeconds,
@@ -105,7 +118,7 @@ class PhoneSignupController extends Controller
     /**
      * Verify the OTP challenge and create the new user account.
      */
-    public function verify(Request $request): JsonResponse
+    public function verify(Request $request, SessionService $sessionService): JsonResponse
     {
         $validated = $request->validate([
             'challenge' => ['required', 'string'],
@@ -117,7 +130,6 @@ class PhoneSignupController extends Controller
         $challengeKey = 'signup_challenge:'.$validated['challenge'];
         $challengeData = Cache::get($challengeKey);
 
-        // 1. Si le challenge n'existe plus ou a expiré (422 expired)
         if (! $challengeData) {
             return response()->json([
                 'kind' => 'expired',
@@ -127,7 +139,6 @@ class PhoneSignupController extends Controller
 
         $enteredCode = trim($validated['code']);
 
-        // 2. Vérification du code (422 invalid)
         if (! Hash::check($enteredCode, $challengeData['code_hash'])) {
             $attemptsLeft = $challengeData['attempts_left'] - 1;
 
@@ -148,17 +159,15 @@ class PhoneSignupController extends Controller
             return response()->json([
                 'kind' => 'invalid',
                 'attemptsLeft' => $attemptsLeft,
-                'message' => "Code incorrect. Il vous reste {$attemptsLeft} tentative(s).",
+                'message' => "Code incorrect. Il te reste {$attemptsLeft} tentative(s).",
             ], 422);
         }
 
-        // 3. Code valide : consommation immédiate du challenge
         Cache::forget($challengeKey);
 
         $phone = $challengeData['phone'];
         $digits = preg_replace('/\D/', '', $phone);
 
-        // Vérification de sécurité contre les courses d'accès
         if (User::where('phone', $phone)->orWhere('phone', $digits)->exists()) {
             return response()->json([
                 'kind' => 'phone-taken',
@@ -166,7 +175,6 @@ class PhoneSignupController extends Controller
             ], 409);
         }
 
-        // 4. Création du compte utilisateur
         $userRole = Role::firstOrCreate(
             ['slug' => 'user'],
             ['name' => 'Utilisateur', 'description' => 'Utilisateur standard']
@@ -174,9 +182,10 @@ class PhoneSignupController extends Controller
 
         $handle = $this->generateAvailableHandle($phone);
 
+        // Laisser le nom vide afin que l'utilisateur le choisisse à l'étape « Ton profil »
         $user = User::create([
-            'name' => 'Utilisateur Bango',
-            'display_name' => 'Utilisateur Bango',
+            'name' => '',
+            'display_name' => '',
             'phone' => $phone,
             'phone_verified_at' => now(),
             'email' => "phone_{$digits}@phone.bango.internal",
@@ -187,27 +196,27 @@ class PhoneSignupController extends Controller
             'is_verified' => false,
         ]);
 
-        $deviceName = $request->input('device_name') ?: 'Application mobile';
-        $token = $user->createToken($deviceName)->accessToken;
+        if ($request->boolean('persistent')) {
+            Passport::personalAccessTokensExpireIn(now()->addYear());
+        } else {
+            Passport::personalAccessTokensExpireIn(now()->addDays(7));
+        }
+
+        $deviceId = $request->input('device_id') ?: $request->header('X-Device-Id');
+        $deviceName = $request->input('device_name') ?: $request->header('X-Device-Name') ?: 'Application mobile';
+        $tokenName = $deviceId ? "{$deviceName}::{$deviceId}" : $deviceName;
+
+        $sessionResult = $sessionService->issueSessionToken(
+            user: $user,
+            tokenName: $tokenName,
+            request: $request,
+            deviceId: $deviceId,
+            deviceName: $deviceName,
+        );
 
         return response()->json([
-            'token' => $token,
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'display_name' => $user->display_name,
-                'displayName' => $user->display_name,
-                'phone' => $user->phone,
-                'phone_verified' => true,
-                'phoneVerified' => true,
-                'phone_verified_at' => $user->phone_verified_at?->toIso8601String(),
-                'phoneVerifiedAt' => $user->phone_verified_at?->toIso8601String(),
-                'handle' => $user->handle,
-                'email' => null,
-                'is_verified' => (bool) $user->is_verified,
-                'isVerified' => (bool) $user->is_verified,
-                'created_at' => $user->created_at?->toIso8601String(),
-            ],
+            'token' => $sessionResult['token'],
+            'user' => (new UserResource($user->fresh()->load('interests')))->resolve($request),
             'created' => true,
         ], 201);
     }

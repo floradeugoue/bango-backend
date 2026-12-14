@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\AccountStateController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\PhoneSigninController;
 use App\Http\Controllers\Auth\PhoneSignupController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\SecondFactorController;
@@ -186,6 +187,9 @@ Route::prefix('auth')->group(function () {
     Route::post('/underage', [ProfileController::class, 'reportUnderage'])->middleware('auth:api');
     // Connexion et génération du token d'accès (Passport)
     Route::post('/signin', SigninController::class);
+    // Connexion par numéro de téléphone avec code WhatsApp Cloud API
+    Route::post('/signin/phone/start', [PhoneSigninController::class, 'start']);
+    Route::post('/signin/phone/verify', [PhoneSigninController::class, 'verify']);
     // Validation du second facteur (2FA)
     Route::post('/signin/second-factor', SecondFactorController::class);
     // Authentification sociale (Google OAuth & Apple Sign In)

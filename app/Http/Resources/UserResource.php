@@ -4,19 +4,29 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Carbon;
 
 class UserResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $isInternalPhoneEmail = is_string($this->email) && str_ends_with($this->email, '@phone.bango.internal');
+        $phoneVerifiedAt = $this->phone_verified_at
+            ? Carbon::parse($this->phone_verified_at)->toIso8601String()
+            : null;
+
         return [
             'id' => $this->id,
-            'email' => $this->email,
+            'email' => $isInternalPhoneEmail ? null : $this->email,
             'email_verified' => $this->email_verified_at !== null,
             'emailVerified' => $this->email_verified_at !== null,
             'email_verified_at' => $this->email_verified_at?->toIso8601String(),
             'emailVerifiedAt' => $this->email_verified_at?->toIso8601String(),
             'phone' => $this->phone,
+            'phone_verified' => $phoneVerifiedAt !== null,
+            'phoneVerified' => $phoneVerifiedAt !== null,
+            'phone_verified_at' => $phoneVerifiedAt,
+            'phoneVerifiedAt' => $phoneVerifiedAt,
             'handle' => $this->handle,
             'displayName' => $this->display_name ?: $this->name,
             'avatarUrl' => $this->avatar_url,
