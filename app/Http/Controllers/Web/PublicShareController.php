@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Enums\Listing\ListingStatus;
 use App\Enums\Reel\ReelStatus;
 use App\Enums\Square\PostAudience;
+use App\Enums\Square\PostMediaKind;
 use App\Http\Controllers\Controller;
 use App\Models\Listing\Listing;
 use App\Models\Reel\Reel;
@@ -71,14 +72,37 @@ class PublicShareController extends Controller
             : "Découvrez la publication de {$authorName} sur le Square de BANGO.";
 
         $firstMedia = $post->media->first();
-        $rawImage = $firstMedia?->poster_url ?: ($firstMedia?->media_url ?: ($author?->avatar_url ?: null));
-        $image = $this->toAbsoluteUrl($rawImage);
+        $ogMeta = $this->resolveSiteOgImage("/p/{$post->id}/opengraph-image");
+
+        if ($ogMeta === null) {
+            $rawImage = null;
+            $width = null;
+            $height = null;
+
+            if ($firstMedia) {
+                $isVideo = $firstMedia->media_type === PostMediaKind::Video || $firstMedia->media_type === 'video';
+                $rawImage = $isVideo
+                    ? ($firstMedia->poster_url ?: null)
+                    : ($firstMedia->media_url ?: $firstMedia->poster_url);
+                $width = $firstMedia->width ? (int) $firstMedia->width : null;
+                $height = $firstMedia->height ? (int) $firstMedia->height : null;
+            }
+
+            if (empty($rawImage) && ! empty($author?->avatar_url) && ! str_contains(strtolower($author->avatar_url), 'dicebear.com')) {
+                $rawImage = $author->avatar_url;
+            }
+
+            $ogMeta = $this->buildOgImageMetadata($rawImage, $width, $height);
+        }
 
         return view('pages.share', [
             'type' => 'post',
             'title' => $title,
             'description' => $description,
-            'image' => $image,
+            'image' => $ogMeta['url'],
+            'imageType' => $ogMeta['type'],
+            'imageWidth' => $ogMeta['width'],
+            'imageHeight' => $ogMeta['height'],
             'url' => $canonicalUrl,
             'deepLink' => $deepLink,
             'playStoreUrl' => self::PLAY_STORE_URL,
@@ -152,14 +176,25 @@ class PublicShareController extends Controller
             ? $shortCaption
             : "Regardez la vidéo Reel de {$authorName} sur l'application BANGO.";
 
-        $rawImage = $reel->thumbnail_url ?: ($author?->avatar_url ?: null);
-        $image = $this->toAbsoluteUrl($rawImage);
+        $ogMeta = $this->resolveSiteOgImage("/r/{$reel->id}/opengraph-image");
+        $thumbnailAbs = $this->toAbsoluteUrl($reel->thumbnail_url);
+
+        if ($ogMeta === null) {
+            $rawImage = $reel->thumbnail_url;
+            if (empty($rawImage) && ! empty($author?->avatar_url) && ! str_contains(strtolower($author->avatar_url), 'dicebear.com')) {
+                $rawImage = $author->avatar_url;
+            }
+            $ogMeta = $this->buildOgImageMetadata($rawImage);
+        }
 
         return view('pages.share', [
             'type' => 'reel',
             'title' => $title,
             'description' => $description,
-            'image' => $image,
+            'image' => $ogMeta['url'],
+            'imageType' => $ogMeta['type'],
+            'imageWidth' => $ogMeta['width'],
+            'imageHeight' => $ogMeta['height'],
             'url' => $canonicalUrl,
             'deepLink' => $deepLink,
             'playStoreUrl' => self::PLAY_STORE_URL,
@@ -171,7 +206,7 @@ class PublicShareController extends Controller
                 'author_avatar' => $this->toAbsoluteUrl($author?->avatar_url),
                 'caption' => $reel->caption,
                 'video_url' => $this->toAbsoluteUrl($reel->video_url),
-                'thumbnail_url' => $image,
+                'thumbnail_url' => $thumbnailAbs ?: $ogMeta['url'],
                 'duration' => (int) $reel->duration,
                 'views_count' => (int) $reel->views_count,
                 'likes_count' => (int) $reel->likes_count,
@@ -290,13 +325,23 @@ class PublicShareController extends Controller
             ? Str::limit($bio, 150, '...')
             : "Découvrez le profil de {$displayName} sur BANGO — Square, Réels et Messages.";
 
-        $image = $this->toAbsoluteUrl($user->avatar_url);
+        $avatarAbs = $this->toAbsoluteUrl($user->avatar_url);
+        $ogMeta = $this->resolveSiteOgImage("/u/{$user->handle}/opengraph-image");
+        if ($ogMeta === null) {
+            $rawAvatar = (! empty($user->avatar_url) && ! str_contains(strtolower($user->avatar_url), 'dicebear.com'))
+                ? $user->avatar_url
+                : null;
+            $ogMeta = $this->buildOgImageMetadata($rawAvatar);
+        }
 
         return view('pages.share', [
             'type' => 'profile',
             'title' => $title,
             'description' => $description,
-            'image' => $image,
+            'image' => $ogMeta['url'],
+            'imageType' => $ogMeta['type'],
+            'imageWidth' => $ogMeta['width'],
+            'imageHeight' => $ogMeta['height'],
             'url' => $canonicalUrl,
             'deepLink' => $deepLink,
             'playStoreUrl' => self::PLAY_STORE_URL,
@@ -305,7 +350,7 @@ class PublicShareController extends Controller
                 'id' => (string) $user->id,
                 'name' => $displayName,
                 'handle' => '@'.$user->handle,
-                'avatar' => $image,
+                'avatar' => $avatarAbs,
                 'bio' => $user->bio,
                 'city' => $user->city,
                 'badge' => $user->badge,
@@ -386,6 +431,55 @@ class PublicShareController extends Controller
         return response()->json($data)
             ->header('Content-Type', 'application/json')
             ->header('Cache-Control', 'max-age=86400, public');
+    }
+
+    /**
+     * Retourne les métadonnées de l'image OpenGraph générée par le site web bangoapp.com si activé.
+     *
+     * @return array{url: string, type: string, width: int, height: int}|null
+     */
+    protected function resolveSiteOgImage(string $path): ?array
+    {
+        $base = trim((string) config('services.share.og_image_base_url', ''));
+        if ($base === '') {
+            return null;
+        }
+
+        return [
+            'url' => rtrim($base, '/').'/'.ltrim($path, '/'),
+            'type' => 'image/jpeg',
+            'width' => 1080,
+            'height' => 567,
+        ];
+    }
+
+    /**
+     * Construit les métadonnées OpenGraph fidèles (URL, type MIME réel, dimensions réelles si connues).
+     *
+     * @return array{url: ?string, type: ?string, width: ?int, height: ?int}
+     */
+    protected function buildOgImageMetadata(?string $rawUrl, ?int $width = null, ?int $height = null): array
+    {
+        $url = $this->toAbsoluteUrl($rawUrl);
+        if (empty($url)) {
+            return ['url' => null, 'type' => null, 'width' => null, 'height' => null];
+        }
+
+        $path = strtolower((string) parse_url($url, PHP_URL_PATH));
+        $type = match (true) {
+            str_ends_with($path, '.png') => 'image/png',
+            str_ends_with($path, '.webp') => 'image/webp',
+            str_ends_with($path, '.gif') => 'image/gif',
+            str_ends_with($path, '.jpg'), str_ends_with($path, '.jpeg') => 'image/jpeg',
+            default => null,
+        };
+
+        return [
+            'url' => $url,
+            'type' => $type,
+            'width' => $width && $width > 0 ? $width : null,
+            'height' => $height && $height > 0 ? $height : null,
+        ];
     }
 
     /**

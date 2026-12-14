@@ -96,4 +96,14 @@ return [
         'password' => env('REVIEWER_PASSWORD'),
     ],
 
+    'contact' => [
+        'general_email' => env('CONTACT_GENERAL_EMAIL', 'contact@bangoapp.com'),
+        'privacy_email' => env('CONTACT_PRIVACY_EMAIL', 'confidentialite@bangoapp.com'),
+        'security_email' => env('CONTACT_SECURITY_EMAIL', 'securite@bangoapp.com'),
+    ],
+
+    'share' => [
+        'og_image_base_url' => env('SHARE_OG_IMAGE_BASE_URL'),
+    ],
+
 ];

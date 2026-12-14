@@ -15,9 +15,13 @@
     @if(!empty($image))
         <meta property="og:image" content="{{ $image }}">
         <meta property="og:image:secure_url" content="{{ $image }}">
-        <meta property="og:image:type" content="image/jpeg">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
+        @if(!empty($imageType))
+            <meta property="og:image:type" content="{{ $imageType }}">
+        @endif
+        @if(!empty($imageWidth) && !empty($imageHeight))
+            <meta property="og:image:width" content="{{ $imageWidth }}">
+            <meta property="og:image:height" content="{{ $imageHeight }}">
+        @endif
         <meta property="og:image:alt" content="{{ $title }}">
     @endif
 

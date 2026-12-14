@@ -125,6 +125,7 @@ use App\Http\Controllers\Subscription\CatalogController;
 use App\Http\Controllers\Subscription\SubscriptionController;
 use App\Http\Controllers\Subscription\SubscriptionRenewalController;
 use App\Http\Controllers\Support\AppFeedbackController;
+use App\Http\Controllers\Support\ContactMessageController;
 use App\Http\Controllers\Support\ContactRequestController;
 use App\Http\Controllers\Support\HelpArticleController;
 use App\Http\Controllers\Support\HelpArticleFeedbackController;
@@ -139,6 +140,7 @@ use App\Http\Controllers\Upload\TusUploadController;
 use App\Http\Controllers\Visit\LandlordVisitController;
 use App\Http\Controllers\Visit\ListingVisitRequestController;
 use App\Http\Controllers\Visit\ProspectVisitController;
+use App\Http\Controllers\Web\PublicAccountDeletionController;
 use App\Http\Resources\UserResource;
 use App\Models\Profile\Interest;
 use Illuminate\Http\Request;
@@ -296,6 +298,18 @@ Route::post('/contact-requests/public', [ContactRequestController::class, 'store
     ->middleware('throttle:30,1')
     ->name('api.contact-requests.public');
 
+// Formulaire public « Écris-nous » (Aide, Signaler, Mes données, Contact) du site web bangoapp.com
+Route::post('/contact/public', [ContactMessageController::class, 'storePublic'])
+    ->middleware('throttle:30,1')
+    ->name('api.contact.public');
+
+// Suppression de compte publique en API JSON (sans CSRF, CORS exact) pour le site bangoapp.com
+Route::prefix('public/account-deletion')->name('api.public.account-deletion.')->group(function () {
+    Route::post('/request-otp', [PublicAccountDeletionController::class, 'requestOtp'])->name('request-otp');
+    Route::post('/', [PublicAccountDeletionController::class, 'deleteAccount'])->name('delete');
+    Route::post('/partial', [PublicAccountDeletionController::class, 'deletePartialData'])->name('partial');
+});
+
 // --------------------------------------------------------------------------
 // AGENTS — ANNUAIRE PUBLIC & RECHERCHE (AG-06)
 // --------------------------------------------------------------------------
@@ -354,6 +368,7 @@ Route::prefix('listings')->group(function () {
 // SQUARE & PUBLICATIONS (Consultation Publique avec enrichissement utilisateur optionnel)
 // --------------------------------------------------------------------------
 // Consulter les détails d'une publication spécifique (public, enrichi si connecté)
+Route::get('/posts/counters', [PostController::class, 'counters'])->name('api.posts.counters');
 Route::get('/posts/{post}', [PostController::class, 'show'])->whereNumber('post')->name('api.posts.show.public');
 
 // --------------------------------------------------------------------------

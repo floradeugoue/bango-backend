@@ -55,8 +55,12 @@ class PublicAccountDeletionController extends Controller
                 ? "Too many code requests. Please wait {$seconds} seconds."
                 : "Trop de demandes de code. Veuillez patienter {$seconds} secondes.";
 
-            if ($request->expectsJson()) {
-                return response()->json(['success' => false, 'message' => $msg], 429);
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $msg,
+                    'retry_after' => $seconds,
+                ], 429);
             }
 
             return back()->withInput()->with('error', $msg);
@@ -84,7 +88,7 @@ class PublicAccountDeletionController extends Controller
             ? 'If an account matches this identifier, a 6-digit confirmation code has been sent (valid 10 minutes).'
             : 'Si un compte correspond à cet identifiant, un code à 6 chiffres a été envoyé (valable 10 minutes).';
 
-        if ($request->expectsJson()) {
+        if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json([
                 'success' => true,
                 'message' => $successMsg,
@@ -116,12 +120,30 @@ class PublicAccountDeletionController extends Controller
         $identifier = trim($validated['identifier']);
         $authMethod = $validated['auth_method'];
 
+        $throttleKey = 'account.delete.attempt:'.$request->ip().':'.strtolower($identifier);
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            $msg = $locale === 'en'
+                ? "Too many attempts. Please wait {$seconds} seconds."
+                : "Trop de tentatives. Veuillez patienter {$seconds} secondes.";
+
+            return $this->rateLimitedResponse($request, $msg, $seconds);
+        }
+
+        $genericAuthError = $locale === 'en'
+            ? 'Incorrect identifier or password.'
+            : 'Identifiant ou mot de passe incorrect.';
+
         $user = $this->findUserByIdentifier($identifier);
 
         if (! $user) {
-            $error = $locale === 'en'
-                ? 'No account was found with this email or phone number.'
-                : 'Aucun compte n\'a été trouvé avec cet e-mail ou ce numéro de téléphone.';
+            RateLimiter::hit($throttleKey, 300);
+
+            $error = $authMethod === 'password'
+                ? $genericAuthError
+                : ($locale === 'en'
+                    ? 'The verification code is invalid or has expired.'
+                    : 'Le code de vérification est incorrect ou a expiré.');
 
             return $this->errorResponse($request, $error);
         }
@@ -129,11 +151,9 @@ class PublicAccountDeletionController extends Controller
         // Vérification de l'authentification
         if ($authMethod === 'password') {
             if (! $user->password || ! Hash::check($request->input('password'), $user->password)) {
-                $error = $locale === 'en'
-                    ? 'The password entered is incorrect.'
-                    : 'Le mot de passe saisi est incorrect.';
+                RateLimiter::hit($throttleKey, 300);
 
-                return $this->errorResponse($request, $error);
+                return $this->errorResponse($request, $genericAuthError);
             }
         } else {
             $isEmail = filter_var($identifier, FILTER_VALIDATE_EMAIL) !== false;
@@ -148,6 +168,8 @@ class PublicAccountDeletionController extends Controller
             );
 
             if ($verified !== true) {
+                RateLimiter::hit($throttleKey, 300);
+
                 $error = $locale === 'en'
                     ? 'The verification code is invalid or has expired.'
                     : 'Le code de vérification est incorrect ou a expiré.';
@@ -156,6 +178,8 @@ class PublicAccountDeletionController extends Controller
             }
         }
 
+        RateLimiter::clear($throttleKey);
+
         // Si le compte est déjà programmé pour suppression
         if ($user->trashed() && $user->scheduled_for_deletion_at && $user->scheduled_for_deletion_at->isFuture()) {
             $date = $user->scheduled_for_deletion_at->locale($locale)->isoFormat('LL');
@@ -163,7 +187,7 @@ class PublicAccountDeletionController extends Controller
                 ? "This account is already scheduled for permanent deletion on {$date}. You can restore it anytime before that date simply by signing in."
                 : "Ce compte est déjà programmé pour suppression le {$date}. Vous pouvez le réactiver à tout moment avant cette date en vous reconnectant simplement.";
 
-            if ($request->expectsJson()) {
+            if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => true,
                     'status' => 'already_scheduled',
@@ -206,7 +230,7 @@ class PublicAccountDeletionController extends Controller
             ? "Your deletion request has been registered. Your account and all associated data will be permanently deleted on {$dateFormatted}. If you change your mind, simply sign in before that date to cancel the deletion."
             : "Votre demande de suppression a bien été prise en compte. Votre compte et l'ensemble de vos données seront définitivement effacés le {$dateFormatted}. Si vous changez d'avis, connectez-vous simplement à l'application avant cette date pour annuler la suppression.";
 
-        if ($request->expectsJson()) {
+        if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json([
                 'success' => true,
                 'status' => 'scheduled_for_deletion',
@@ -241,12 +265,30 @@ class PublicAccountDeletionController extends Controller
         $identifier = trim($validated['identifier']);
         $authMethod = $validated['auth_method'];
 
+        $throttleKey = 'account.delete.attempt:'.$request->ip().':'.strtolower($identifier);
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            $msg = $locale === 'en'
+                ? "Too many attempts. Please wait {$seconds} seconds."
+                : "Trop de tentatives. Veuillez patienter {$seconds} secondes.";
+
+            return $this->rateLimitedResponse($request, $msg, $seconds);
+        }
+
+        $genericAuthError = $locale === 'en'
+            ? 'Incorrect identifier or password.'
+            : 'Identifiant ou mot de passe incorrect.';
+
         $user = $this->findUserByIdentifier($identifier);
 
         if (! $user) {
-            $error = $locale === 'en'
-                ? 'No account was found with this email or phone number.'
-                : 'Aucun compte n\'a été trouvé avec cet e-mail ou ce numéro de téléphone.';
+            RateLimiter::hit($throttleKey, 300);
+
+            $error = $authMethod === 'password'
+                ? $genericAuthError
+                : ($locale === 'en'
+                    ? 'The verification code is invalid or has expired.'
+                    : 'Le code de vérification est incorrect ou a expiré.');
 
             return $this->errorResponse($request, $error);
         }
@@ -254,11 +296,9 @@ class PublicAccountDeletionController extends Controller
         // Vérification de l'authentification
         if ($authMethod === 'password') {
             if (! $user->password || ! Hash::check($request->input('password'), $user->password)) {
-                $error = $locale === 'en'
-                    ? 'The password entered is incorrect.'
-                    : 'Le mot de passe saisi est incorrect.';
+                RateLimiter::hit($throttleKey, 300);
 
-                return $this->errorResponse($request, $error);
+                return $this->errorResponse($request, $genericAuthError);
             }
         } else {
             $isEmail = filter_var($identifier, FILTER_VALIDATE_EMAIL) !== false;
@@ -273,6 +313,8 @@ class PublicAccountDeletionController extends Controller
             );
 
             if ($verified !== true) {
+                RateLimiter::hit($throttleKey, 300);
+
                 $error = $locale === 'en'
                     ? 'The verification code is invalid or has expired.'
                     : 'Le code de vérification est incorrect ou a expiré.';
@@ -280,6 +322,8 @@ class PublicAccountDeletionController extends Controller
                 return $this->errorResponse($request, $error);
             }
         }
+
+        RateLimiter::clear($throttleKey);
 
         $categories = $validated['categories'];
 
@@ -303,7 +347,7 @@ class PublicAccountDeletionController extends Controller
             ? 'The selected data categories have been successfully deleted from your account.'
             : 'Les catégories de données sélectionnées ont été supprimées avec succès de votre compte.';
 
-        if ($request->expectsJson()) {
+        if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json([
                 'success' => true,
                 'status' => 'partial_data_deleted',
@@ -344,8 +388,21 @@ class PublicAccountDeletionController extends Controller
 
     protected function errorResponse(Request $request, string $message): JsonResponse|RedirectResponse
     {
-        if ($request->expectsJson()) {
+        if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json(['success' => false, 'message' => $message], 422);
+        }
+
+        return back()->withInput()->with('error', $message);
+    }
+
+    protected function rateLimitedResponse(Request $request, string $message, int $retryAfter): JsonResponse|RedirectResponse
+    {
+        if ($request->expectsJson() || $request->is('api/*')) {
+            return response()->json([
+                'success' => false,
+                'message' => $message,
+                'retry_after' => $retryAfter,
+            ], 429);
         }
 
         return back()->withInput()->with('error', $message);

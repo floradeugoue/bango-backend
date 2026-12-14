@@ -13,7 +13,8 @@ class CountryController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Country::with('currency');
+        $query = Country::with('currency')
+            ->withCount(['cities' => fn ($q) => $q->where('is_active', true)]);
         if ($request->has('is_active')) {
             $query->where('is_active', filter_var($request->is_active, FILTER_VALIDATE_BOOLEAN));
         }

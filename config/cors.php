@@ -23,6 +23,7 @@ return [
         [
             'https://bangoapp.com',
             'https://www.bangoapp.com',
+            'https://bango-site.vercel.app',
         ],
         env('APP_ENV', 'production') !== 'production'
             ? ['http://localhost:3100']

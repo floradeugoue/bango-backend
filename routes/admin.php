@@ -48,6 +48,7 @@ use App\Http\Controllers\Admin\Studio\AdminStudioController;
 use App\Http\Controllers\Admin\SubscriptionCatalogController;
 use App\Http\Controllers\Admin\SubscriptionManagementController;
 use App\Http\Controllers\Admin\Support\AdminAppFeedbackController;
+use App\Http\Controllers\Admin\Support\AdminContactMessageController;
 use App\Http\Controllers\Admin\Support\AdminContactRequestController;
 use App\Http\Controllers\Admin\Support\AdminSupportHelpCenterController;
 use App\Http\Controllers\Admin\Support\AdminSupportTemplateController;
@@ -1542,6 +1543,10 @@ Route::middleware(['admin.session'])->group(function () {
     // Demandes publiques « Être recontacté » (propriétaires, agents, artistes)
     Route::get('/contact-requests', [AdminContactRequestController::class, 'index'])->name('contact-requests.index');
     Route::get('/contact-requests/export', [AdminContactRequestController::class, 'export'])->name('contact-requests.export');
+
+    // Messages publics « Écris-nous » (page Aide du site)
+    Route::get('/contact-messages', [AdminContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::get('/contact-messages/export', [AdminContactMessageController::class, 'export'])->name('contact-messages.export');
 
     // ------------------------------------------------------------------
     // SECTION 8 : STUDIO BANGO — COMPTES MAISON & PUBLICATIONS PROGRAMMÉES

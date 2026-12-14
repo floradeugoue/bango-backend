@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Support;
 
 use App\Http\Controllers\Controller;
+use App\Mail\Support\PublicFormSubmissionMail;
 use App\Models\Support\ContactRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
 class ContactRequestController extends Controller
@@ -69,7 +72,7 @@ class ContactRequestController extends Controller
         $normalizedContact = $isEmail ? strtolower($contact) : (string) $cleanPhone;
         $links = isset($validated['links']) ? array_values($validated['links']) : null;
 
-        ContactRequest::create([
+        $entry = ContactRequest::create([
             'type' => strtolower(trim((string) $validated['type'])),
             'name' => trim((string) $validated['name']),
             'contact' => $normalizedContact,
@@ -83,6 +86,29 @@ class ContactRequestController extends Controller
             'ip_address' => $request->ip(),
             'user_agent' => $request->userAgent(),
         ]);
+
+        try {
+            $recipient = (string) config('services.contact.general_email', 'contact@bangoapp.com');
+            Mail::to($recipient)->queue(new PublicFormSubmissionMail(
+                mailSubject: "[BANGO Demande · {$entry->type}] {$entry->name}",
+                heading: "Nouvelle demande « Être recontacté » depuis bangoapp.com (#{$entry->id})",
+                fields: [
+                    'Type' => $entry->type,
+                    'Nom' => $entry->name,
+                    'Contact' => $entry->contact,
+                    'Ville' => $entry->city,
+                    'Quartier' => $entry->neighbourhood,
+                    'Nombre de biens' => $entry->units_count,
+                    'Liens' => $entry->links,
+                    'Message' => $entry->message,
+                    'Langue' => $entry->locale,
+                ],
+                replyToEmail: $isEmail ? $normalizedContact : null,
+                replyToName: $entry->name,
+            ));
+        } catch (\Throwable $e) {
+            Log::warning("ContactRequestController: échec mise en file e-mail #{$entry->id}: ".$e->getMessage());
+        }
 
         return response()->json(['ok' => true], 201);
     }
